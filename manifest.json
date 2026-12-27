@@ -1,0 +1,18 @@
+{
+  "name": "Money Purse Full-Channel AI Agent",
+  "short_name": "Money Purse AI",
+  "description": "Indian Equity Analyzer, Undervalued & Shift Radar, and Daily Money Purse Video Learner",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#064E3B",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

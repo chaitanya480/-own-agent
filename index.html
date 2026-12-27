@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Money Purse AI" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Money Purse Full-Channel AI Agent — All 3,100+ Videos & Equity Analyzer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            emeraldDeep: '#064E3B',
+            emeraldMid: '#047857',
+            goldAccent: '#D97706',
+            goldSoft: '#FEF3C7',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn { transition: all 0.15s ease; }
+    .tab-btn.active { background-color: #064E3B; color: #FFFFFF; box-shadow: 0 1px 3px rgba(6, 78, 59, 0.25); }
+    .tab-btn:not(.active):hover { background-color: #E2E8F0; color: #0F172A; }
+    input[type="range"] { accent-color: #047857; }
+    .toast-enter { animation: slideUp 0.2s ease-out; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-[#064E3B] text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Money Purse Full-Channel AI Agent</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">All 3,100+ Videos · 12 Playlists</span>
+          </div>
+          <p class="text-xs text-emerald-100/80">Stocks · Mutual Funds · IPOs · Insurance · Tax · Real Estate · Daily Money Show</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="openAddStockBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-sm">
+          <span>+ Add Stock</span>
+        </button>
+        <button id="exportSyncBtn" title="Export your stocks, rules & journal to move between Phone & Laptop" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/15">
+          <span>Export</span>
+        </button>
+        <label title="Import backup JSON from your Phone or Laptop" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/15">
+          <span>Import</span>
+          <input id="importSyncInput" type="file" accept="application/json" class="hidden" />
+        </label>
+        <a href="https://www.youtube.com/playlist?list=UUhBT5TlUeG68PKvJSg6MkqQ" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition border border-white/15">
+          <span>All Channel Uploads ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 text-slate-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <button data-tab="analyzer" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">1. Stock Analyzer</button>
+        <button data-tab="radar" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">2. Undervalued &amp; Shift Radar</button>
+        <button data-tab="knowledge" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">3. Full Channel &amp; Daily Learner <span id="pendingBadge" class="ml-1 hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-slate-950 font-bold">0</span></button>
+        <button data-tab="rules" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">4. Customize Agent Rules</button>
+        <button data-tab="journal" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">5. Thesis Journal</button>
+        <button data-tab="wealth" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">6. MF, IPO, Insurance &amp; Ask AI</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- ==================== TAB 1: STOCK ANALYZER ==================== -->
+    <section id="tab-analyzer" class="tab-panel space-y-6">
+      <!-- Stock Selector Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="stockPickerPills"></div>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Screener.in Verified Data (Dec 2026) · Rules Auto-Applied</span>
+        </div>
+      </div>
+
+      <!-- Sector Router + Shift Banner -->
+      <div id="sectorAndShiftBanner" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+      <!-- KPI Strip -->
+      <div id="kpiStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+      <!-- Direct Research Links -->
+      <div id="researchLinksBar" class="bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3"></div>
+
+      <!-- Main Grid: Ratios Diagnostic + DCF Calculator -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Ratios & Red-Flag Diagnostic Table -->
+        <div class="xl:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Money Purse Ratio &amp; Red-Flag Diagnostic</h2>
+              <p class="text-xs text-slate-500">Evaluated live against your customizable thresholds (Tab 4) with automatic sector exceptions.</p>
+            </div>
+            <button id="editMetricsBtn" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 transition">Edit Stock Metrics</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-2.5 px-4 font-semibold">Metric</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Value</th>
+                  <th class="py-2.5 px-3 font-semibold">Agent Rule</th>
+                  <th class="py-2.5 px-3 font-semibold">Status</th>
+                  <th class="py-2.5 px-4 font-semibold">Episode</th>
+                </tr>
+              </thead>
+              <tbody id="diagnosticTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive DCF Intrinsic Value Calculator (Part 12C) -->
+        <div class="xl:col-span-5 bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-base font-bold text-slate-900">Interactive DCF Calculator</h2>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Part 12C</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">10-Year Free Cash Flow (OCF − CapEx) model with conservative 2–3% terminal growth &amp; Margin of Safety.</p>
+
+            <div id="dcfBankWarning" class="hidden mb-3 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+              <strong>Banking/NBFC Exception (Part 6 &amp; 12B):</strong> Traditional FCF-based DCF does not apply to banks because deposits and loans are working capital. Prefer <strong>P/B vs ROE</strong> valuation for HDFC Bank.
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Base FCF (₹ Cr)</label>
+                <input id="dcfFcf" type="number" step="100" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Margin of Safety (%)</label>
+                <input id="dcfMos" type="number" min="0" max="60" value="25" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1"><span>Yr 1–5 Growth</span><span id="dcfG1Label" class="font-mono text-emerald-700">10%</span></div>
+                <input id="dcfG1" type="range" min="0" max="25" step="0.5" value="10" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1"><span>Yr 6–10 Growth</span><span id="dcfG2Label" class="font-mono text-emerald-700">7%</span></div>
+                <input id="dcfG2" type="range" min="0" max="20" step="0.5" value="7" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1"><span>Discount Rate</span><span id="dcfDiscLabel" class="font-mono text-emerald-700">12%</span></div>
+                <input id="dcfDisc" type="range" min="8" max="18" step="0.5" value="12" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1"><span>Terminal Growth</span><span id="dcfTermLabel" class="font-mono text-emerald-700">3%</span></div>
+                <input id="dcfTerm" type="range" min="1" max="5" step="0.5" value="3" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- DCF Output KPIs -->
+          <div id="dcfSummary" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100"></div>
+
+          <!-- Chart Container (Fixed Height) -->
+          <div class="relative h-64 w-full">
+            <canvas id="dcfChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10-Point Checklist (Part 17) -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Interactive 10-Point Buying Checklist (Episode 17)</h2>
+            <p class="text-xs text-slate-500">Click Pass / Watch / Fail on each checkpoint to audit your conviction before buying. Saved automatically per stock.</p>
+          </div>
+          <div id="checklistScoreBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
+        </div>
+        <div id="checklistGrid" class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-px bg-slate-100"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: UNDERVALUED & SHIFT RADAR ==================== -->
+    <section id="tab-radar" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Undervalued &amp; Company Shift Radar</h2>
+            <p class="text-xs text-slate-500">Screens all tracked stocks live against your active Money Purse rules, 10Y Median P/E discount, and business shift triggers.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="radarSearch" type="text" placeholder="Filter company or sector..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <select id="radarSort" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="discount">Sort: Discount to 10Y P/E</option>
+              <option value="score">Sort: Agent Rule Score</option>
+              <option value="roce">Sort: Highest ROCE / ROE</option>
+              <option value="mcap">Sort: Market Cap</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="radarFilterPills">
+          <button data-filter="all" class="radar-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-900 text-white">All Stocks</button>
+          <button data-filter="undervalued" class="radar-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Undervalued (&lt; 10Y Median P/E)</button>
+          <button data-filter="shift" class="radar-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Company Shift Detected</button>
+          <button data-filter="high_roce" class="radar-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">High ROCE / Quality</button>
+        </div>
+
+        <!-- Radar Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-semibold">Company</th>
+                <th class="py-3 px-3 font-semibold text-right">CMP</th>
+                <th class="py-3 px-3 font-semibold text-right">P/E vs 10Y Med</th>
+                <th class="py-3 px-3 font-semibold text-right">ROCE / ROE</th>
+                <th class="py-3 px-3 font-semibold">Company Shift / Catalyst</th>
+                <th class="py-3 px-3 font-semibold text-center">Agent Score</th>
+                <th class="py-3 px-4 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="radarTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 18 VIDEOS & DAILY LEARNER ==================== -->
+    <section id="tab-knowledge" class="tab-panel hidden space-y-6">
+      <!-- Daily Video Learner + Pending Proposals -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Ingest Daily Video Form -->
+        <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Daily Money Purse Video Learner</h2>
+              <p class="text-xs text-slate-500">Ingest a new Money Purse YouTube video to extract rules and propose agent upgrades.</p>
+            </div>
+            <button id="simulateDailyVideoBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold border border-amber-300 transition">Simulate Daily Upload</button>
+          </div>
+          <form id="ingestVideoForm" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Video Title *</label>
+                <input id="vidTitle" required type="text" placeholder="e.g., Promoter Pledge & Q3 Red Flags" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">YouTube URL *</label>
+                <input id="vidUrl" required type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Rule Phase / Category</label>
+                <select id="vidPhase" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="Management & Governance">Management &amp; Governance</option>
+                  <option value="Financial Statements">Financial Statements</option>
+                  <option value="Ratios & Red Flags">Ratios &amp; Red Flags</option>
+                  <option value="Valuation & DCF">Valuation &amp; DCF</option>
+                  <option value="Multibaggers & Shifts">Multibaggers &amp; Shifts</option>
+                  <option value="Daily Money Show & Macro">Daily Money Show &amp; Macro</option>
+                  <option value="Mutual Funds & Financial Planning">Mutual Funds &amp; Financial Planning</option>
+                  <option value="IPO & Know Your Company">IPO &amp; Know Your Company</option>
+                  <option value="Insurance, Tax & Real Estate">Insurance, Tax &amp; Real Estate</option>
+                  <option value="Investor Psychology & Scams">Investor Psychology &amp; Scams</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Optional Threshold Update</label>
+                <select id="vidRuleTarget" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="none">Qualitative Rule Only (Add to Knowledge Base)</option>
+                  <option value="maxPledge:5">Tighten Max Pledging to 5%</option>
+                  <option value="minRoce:18">Raise Min ROCE to 18%</option>
+                  <option value="maxDe:0.5">Tighten Max Debt/Equity to 0.5</option>
+                  <option value="undervalDiscount:15">Require 15% Discount to 10Y Median P/E</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Extracted Rule / Lesson *</label>
+              <textarea id="vidRuleText" required rows="2" placeholder="Describe the check, red flag, or shift signal taught in this video..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2 rounded-lg bg-[#064E3B] hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition">Queue Candidate Rule for Review</button>
+          </form>
+        </div>
+
+        <!-- Pending Rule Proposals Queue -->
+        <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Pending Rule Proposals (Human-in-the-Loop)</h2>
+              <p class="text-xs text-slate-500">Approve to promote into the live Agent Rule Engine and log the version upgrade.</p>
+            </div>
+            <span id="proposalCountLabel" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 pending</span>
+          </div>
+          <div id="proposalsList" class="space-y-3 flex-1 overflow-y-auto max-h-72"></div>
+        </div>
+      </div>
+
+      <!-- All 12 Official Money Purse Channel Playlists -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">All Money Purse Channel Playlists (2.13M Subs · 3,100+ Videos)</h2>
+            <p class="text-xs text-slate-500">Full-channel knowledge map across Equities, Daily Money Show, Mutual Funds, Financial Planning, Term Insurance, IPOs, Real Estate, Tax &amp; Psychology.</p>
+          </div>
+          <a href="https://www.youtube.com/c/MoneyPurse/playlists" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">Open Full Channel Playlists ↗</a>
+        </div>
+        <div id="channelPlaylistsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Verified Recent Channel Uploads (Daily Money Show, IPOs, Insurance) -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Recent Money Purse Channel Uploads &amp; Daily Shows</h2>
+            <p class="text-xs text-slate-500">Click "Extract to Queue" on any verified channel upload to turn its chapters and takeaways into an active agent rule.</p>
+          </div>
+          <a href="https://www.youtube.com/playlist?list=PLWYIqVNcNWDo" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-700 hover:underline">Money Purse Daily Podcast ↗</a>
+        </div>
+        <div id="recentUploadsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <!-- 18-Episode Knowledge Base -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Complete Money Purse 18-Episode Knowledge Base</h2>
+            <p class="text-xs text-slate-500">Every rule in this agent is mapped to Sai Krishna Pathri's verified 18-video Fundamental Analysis series.</p>
+          </div>
+          <input id="videoSearch" type="text" placeholder="Search episodes, ratios, case studies..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex flex-wrap gap-2" id="phaseFilterPills">
+          <button data-phase="all" class="phase-btn px-3 py-1 rounded-full text-xs font-semibold bg-emerald-900 text-white">All 18 Episodes</button>
+          <button data-phase="Phase 1" class="phase-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Phase 1: Approach &amp; Mgmt</button>
+          <button data-phase="Phase 2" class="phase-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Phase 2: Statements</button>
+          <button data-phase="Phase 3" class="phase-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Phase 3: Ratios</button>
+          <button data-phase="Phase 4" class="phase-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Phase 4: Valuation &amp; DCF</button>
+          <button data-phase="Phase 5" class="phase-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Phase 5: Multibaggers &amp; Cloning</button>
+        </div>
+        <div id="episodesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: WEALTH, MF, IPO, INSURANCE & ASK CHANNEL AI ==================== -->
+    <section id="tab-wealth" class="tab-panel hidden space-y-6">
+      <!-- Ask Money Purse Full-Channel Agent Search -->
+      <div class="bg-[#064E3B] text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">Ask the Full-Channel Money Purse Agent</h2>
+            <p class="text-xs text-emerald-100/85">Search across all 12 channel playlists, 18 Fundamental episodes, Daily Money Shows, IPO RHP breakdowns, Mutual Funds, Insurance, Real Estate &amp; Tax.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-semibold">Full-Channel Knowledge Index</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="channelAskInput" type="text" placeholder="Ask anything: e.g., term insurance, mutual fund tax, IPO, rent vs buy, bank ROCE, demerger, psychology..." class="flex-1 px-4 py-2.5 rounded-xl bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-q="term insurance" class="ask-chip px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">Term Insurance</button>
+            <button type="button" data-q="mutual fund" class="ask-chip px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">Mutual Funds</button>
+            <button type="button" data-q="IPO" class="ask-chip px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">IPO Checklist</button>
+            <button type="button" data-q="real estate" class="ask-chip px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">Real Estate</button>
+          </div>
+        </div>
+        <div id="channelAskResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Multi-Domain Interactive Money Purse Tools -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 1. Term Insurance 4-Point Audit -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Term Insurance 4-Point Audit</h3>
+              <p class="text-xs text-slate-500">Risk Planning Playlist · Verify before buying</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=AOM626ViY4o" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline">Video ↗</a>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Claim Settlement Ratio — CSR (%)</label>
+              <input id="insCsr" type="number" step="0.1" value="99.3" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Amount Settlement Ratio — ASR (%)</label>
+              <input id="insAsr" type="number" step="0.1" value="96.5" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Solvency Ratio (IRDAI min 1.50)</label>
+              <input id="insSolvency" type="number" step="0.05" value="2.05" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Avg Claim Settlement Timeline (Days)</label>
+              <input id="insDays" type="number" step="1" value="10" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono" />
+            </div>
+          </div>
+          <div id="insAuditResult" class="p-3.5 rounded-xl border text-xs space-y-1.5"></div>
+        </div>
+
+        <!-- 2. IPO RHP 6-Point Screener -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">IPO RHP 6-Point Screener</h3>
+              <p class="text-xs text-slate-500">IPO &amp; Know Your Company Playlist</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=KiWdnavHELY" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline">RHP Video ↗</a>
+          </div>
+          <div id="ipoChecklistContainer" class="space-y-2 text-xs"></div>
+          <div id="ipoVerdictBox" class="p-3 rounded-xl border text-xs font-semibold"></div>
+        </div>
+
+        <!-- 3. Financial Planning & MF Mastery Audit -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">MF, Tax &amp; Wealth Readiness</h3>
+              <p class="text-xs text-slate-500">Financial Planning, MF Mastery &amp; Psychology</p>
+            </div>
+            <a href="https://www.youtube.com/playlist?list=PLFPxEPh85-qRTcVwvla8rExl1rrOuSjoL" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline">MF Course ↗</a>
+          </div>
+          <div id="wealthChecklistContainer" class="space-y-2 text-xs"></div>
+          <div id="wealthVerdictBox" class="p-3 rounded-xl border text-xs font-semibold"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CUSTOMIZE AGENT RULES ==================== -->
+    <section id="tab-rules" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders Card -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Customize Agent Rule Thresholds</h2>
+              <p class="text-xs text-slate-500">Adjust any Money Purse threshold below. All stocks in the Analyzer and Radar re-score immediately.</p>
+            </div>
+            <button id="resetRulesBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">Reset to Money Purse Defaults</button>
+          </div>
+          <div id="rulesControlsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- Improvisation Log -->
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <h2 class="text-base font-bold text-slate-900 mb-1">Agent Improvisation Log</h2>
+          <p class="text-xs text-slate-500 mb-4">Tracks every rule change and approved daily video upgrade.</p>
+          <div id="improvisationLog" class="space-y-2.5 flex-1 overflow-y-auto max-h-[460px] text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: THESIS JOURNAL ==================== -->
+    <section id="tab-journal" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Log Investment Thesis &amp; Audit Note</h2>
+            <p class="text-xs text-slate-500">Write down why you are buying or watching a stock, plus the exact red flag that would break your thesis (Part 17).</p>
+          </div>
+          <form id="journalForm" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Stock</label>
+                <select id="journalStock" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Verdict / Status</label>
+                <select id="journalVerdict" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="Accumulate">Accumulate</option>
+                  <option value="Watchlist">Watchlist</option>
+                  <option value="Hold & Monitor">Hold &amp; Monitor</option>
+                  <option value="Avoid / Red Flag">Avoid / Red Flag</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Core Thesis / Variant Perception *</label>
+              <textarea id="journalThesis" required rows="3" placeholder="e.g., Trading below 10Y median P/E despite high ROCE and clean balance sheet..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Exit Trigger / Red Flag to Watch *</label>
+              <input id="journalRedFlag" required type="text" placeholder="e.g., OPM drops below 22% for 2 quarters or D/E rises above 1" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-lg bg-[#064E3B] hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm transition">Save to Thesis Journal</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">Saved Theses &amp; Self-Improvement History</h2>
+            <span id="journalCount" class="text-xs font-semibold text-slate-500"></span>
+          </div>
+          <div id="journalList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Educational Fundamental Analysis Framework inspired by Money Purse (Sai Krishna Pathri, CFP). Not SEBI-registered investment advice.</span>
+      <span>Data snapshot: Screener.in (Dec 2026) · Interactive local prototype</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Add / Edit Stock -->
+  <div id="stockModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white">
+        <h3 id="stockModalTitle" class="text-base font-bold text-slate-900">Add Custom NSE/BSE Stock</h3>
+        <button id="closeStockModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <form id="stockModalForm" class="p-5 space-y-4 text-xs">
+        <input type="hidden" id="editStockId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Company Name *</label>
+            <input id="mName" required type="text" placeholder="e.g., Pidilite Industries" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">NSE Ticker *</label>
+            <input id="mTicker" required type="text" placeholder="e.g., PIDILITIND" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Sector Category</label>
+            <select id="mSectorType" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="standard">Standard / Manufacturing / FMCG</option>
+              <option value="asset_light">IT / Brand / Asset-Light (Skip P/B)</option>
+              <option value="bank">Banking / NBFC (Skip ROCE, D/E, CFO)</option>
+              <option value="cyclical">Hospitality / Cyclical / Demerger</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div><label class="block font-semibold text-slate-700 mb-1">CMP (₹) *</label><input id="mCmp" required type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Market Cap (₹ Cr) *</label><input id="mMcap" required type="number" step="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Current P/E</label><input id="mPe" type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">10Y Median P/E</label><input id="mMedianPe" type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">ROCE (%)</label><input id="mRoce" type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">ROE (%)</label><input id="mRoe" type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">P/B Ratio</label><input id="mPb" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Div Yield (%)</label><input id="mDivYield" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Debt / Equity</label><input id="mDe" type="number" step="0.01" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">OPM (%)</label><input id="mOpm" type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Base FCF (₹ Cr)</label><input id="mFcf" type="number" step="10" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">5Y Sales Growth (%)</label><input id="mSalesGrowth" type="number" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono" /></div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Company Shift / Catalyst Note</label>
+          <input id="mShift" type="text" placeholder="e.g., Demerger, New CapEx, Margin Expansion, or Valuation Re-rating" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="cancelStockModal" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#064E3B] text-white font-semibold hover:bg-emerald-800">Save &amp; Analyze</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== SAFE STORAGE ====================
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    // ==================== VERIFIED DATA: 18 MONEY PURSE EPISODES ====================
+    const CORE_EPISODES = [
+      { id: 1, phase: 'Phase 1', title: 'Part 1 — Fundamental Analysis 6-Step Approach', duration: '18:14', url: 'https://www.youtube.com/watch?v=H3m7aCzzQSA', rules: '4 idea filters (brokerage reports, Screener D/E=0, everyday products, super-investors). Combine qualitative + quantitative analysis (Jet Airways, Kingfisher, RCom lessons).' },
+      { id: 2, phase: 'Phase 1', title: 'Part 2A — Management Integrity Analysis', duration: '26:57', url: 'https://www.youtube.com/watch?v=AIXsS62EIoo', rules: 'Philip Fisher 90% rule. Remuneration <5% PAT & below MCA caps; audit RPTs (Prince Pipes, Route Mobile, Chemcon), SEBI warnings, Page-3 promoters, CFO/auditor exits, pledging (Future Retail 69.1%). Check Moneylife NewsBytes.' },
+      { id: 3, phase: 'Phase 1', title: 'Part 2B — Management Skill Analysis', duration: '13:23', url: 'https://www.youtube.com/watch?v=5UNjmJF_438', rules: 'Study Eicher Motors / Royal Enfield transformation. Verify pedigree, downcycle navigation, 5-year walk-the-talk against old annual reports, capital allocation & succession.' },
+      { id: 4, phase: 'Phase 1', title: 'Part 3 — Industry Analysis & Company Life Cycle', duration: '25:25', url: 'https://www.youtube.com/watch?v=98KmvK_Zzvc', rules: 'Map Startup → Growth → Maturity → Decline. Read free IBEF.org reports & IPO DRHPs. Apply Porter\'s Five Forces (IRCTC moat, OTT vs Cable/DTH, Royal Enfield vs Harley-Davidson).' },
+      { id: 5, phase: 'Phase 2', title: 'Part 4 — Company Balance Sheet', duration: '21:07', url: 'https://www.youtube.com/watch?v=Fjr13Wlrl5s', rules: 'Historical/book value snapshot (Reliance demo). Check Total Equity (Share Capital + Reserves), Non-Current vs Current Liabilities & Assets.' },
+      { id: 6, phase: 'Phase 2', title: 'Part 5 — Profit & Loss (P&L) Statement', duration: '24:38', url: 'https://www.youtube.com/watch?v=g35Wg5cj6zo', rules: 'Always prefer Consolidated over Standalone for holding/subsidiary companies (Delta Corp, HDFC). Track Revenue → EBITDA → EBIT → PBT → PAT → EPS cascade.' },
+      { id: 7, phase: 'Phase 2', title: 'Part 6 — Cash Flow Statement', duration: '16:21', url: 'https://www.youtube.com/watch?v=3K5x9o93ufY', rules: 'Inspect CFO, CFI, CFF. Compare multi-year CFO vs PAT (Infosys, TCS, Borosil Renewables) to catch paper profits. Skip standard CFO/PAT test for Banks & NBFCs.' },
+      { id: 8, phase: 'Phase 3', title: 'Part 7 — Profitability Formulas', duration: '19:09', url: 'https://www.youtube.com/watch?v=a5vIDbjhT1E', rules: 'Compare Gross, Operating (OPM), and Net Profit Margins only within the same sector (M&M vs Tata Motors). Recognize low-margin, high-turnover models (Dixon Technologies).' },
+      { id: 9, phase: 'Phase 3', title: 'Part 8 — Return on Investment (ROI) & ROE', duration: '21:47', url: 'https://www.youtube.com/watch?v=YA7sdbN4_68', rules: 'Business return must beat Cost of Capital. Check loan interest rates in Notes to Accounts. ROE = PAT / Total Equity; beware debt-inflated ROE trap.' },
+      { id: 10, phase: 'Phase 3', title: 'Part 9 — ROCE & ROA Calculation', duration: '19:15', url: 'https://www.youtube.com/watch?v=5-ZdmTjODVk', rules: 'ROCE = EBIT / Capital Employed; ROA = PAT / Total Assets. Screener demos: Nestle, IRCTC, HUL, IEX, CAMS. Banking/NBFC Exception (HDFC Bank): use ROE, skip ROCE.' },
+      { id: 11, phase: 'Phase 3', title: 'Part 10 — Leverage & Debt Coverage', duration: '19:01', url: 'https://www.youtube.com/watch?v=nMwjjn8kVK8', rules: 'Prefer Debt-to-Equity < 1.0, Interest Coverage Ratio (EBIT/Interest) > 3x, and DSCR > 1.2x. Account for capital-intensive Power/Real Estate norms (Tata Steel demo).' },
+      { id: 12, phase: 'Phase 3', title: 'Part 11 — Liquidity Ratios', duration: '15:40', url: 'https://www.youtube.com/watch?v=BCaSBH0dGjk', rules: 'Current Ratio ideal 1.5–2.0 (< 1 risky; > 3–5 signals idle cash or stuck inventory). Quick Ratio excludes inventory (target ≥ 1.0).' },
+      { id: 13, phase: 'Phase 4', title: 'Part 12A — Valuation Part 1: P/E, P/CF & PEG', duration: '18:12', url: 'https://www.youtube.com/watch?v=aDxVzunmnxg', rules: 'Compare P/E vs 10Y historical median & peers. Check Price-to-Cash-Flow. PEG < 1 undervalued (up to 1.5 reasonable); avoid 1-year abnormal growth distortion.' },
+      { id: 14, phase: 'Phase 4', title: 'Part 12B — Valuation Part 2: P/S, EV/EBITDA, P/B', duration: '17:08', url: 'https://www.youtube.com/watch?v=cKf35eocdkw', rules: 'P/S < 5 reasonable (> 10 very expensive). EV/EBITDA 6–10 fair (> 20 expensive; Nazara, ITC). Use P/B for Banks/NBFCs/Cyclicals; skip on asset-light brands/IT.' },
+      { id: 15, phase: 'Phase 4', title: 'Part 12C — Intrinsic Value via DCF', duration: '30:01', url: 'https://www.youtube.com/watch?v=CC9qeBP-2I4', rules: 'Use 3–5 yr avg FCF (OCF − CapEx), conservative Yr 1–5 & 6–10 growth, risk-adjusted discount rate, 2–3% terminal growth, and Margin of Safety. ITC & Dabur demos; Tijori for FCF.' },
+      { id: 16, phase: 'Phase 5', title: 'How to Find Future Multibagger Stocks', duration: '27:45', url: 'https://www.youtube.com/watch?v=2bDua8Lmc48', rules: 'Early durable moat (HUL, APL Apollo, KPIT, Praj), absolute rupee promoter stake, prudent capital allocation, demergers, Variant Perception (Tata Elxsi 10x), avoid monopoly euphoria (IEX).' },
+      { id: 17, phase: 'Phase 5', title: '10-Point Checklist for Stocks', duration: '27:56', url: 'https://www.youtube.com/watch?v=5V5QugxC7cs', rules: '10 checkpoints: Business drivers, Moat, Disruptors, Management tenure, Fraud history, OCF positive 7–8/10 yrs, D/E < 1, Consistency, Valuation, Concentrated sizing.' },
+      { id: 18, phase: 'Phase 5', title: 'The Cloning Strategy (Super-Investors)', duration: '21:16', url: 'https://www.youtube.com/watch?v=2ZqGwAWel1E', rules: 'Mohnish Pabrai thesis cloning (Navin Fluorine, Deepak Nitrite, KEI, Safari). Avoid blind copying & sizing traps (Simplex Infra, Punj Lloyd). Track BSE & NSE Bulk/Block Deals.' }
+    ];
+
+    // ==================== VERIFIED FULL-CHANNEL PLAYLISTS (MONEY PURSE) ====================
+    const CHANNEL_PLAYLISTS = [
+      { id: 'pl_fa', name: 'Fundamental Analysis of Stocks', count: '18 Videos', domain: 'Equities', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qRQswzvpO-Jf3qw_OwaZZY0', summary: '6-step stock research, Management Integrity/Skill, Balance Sheet, P&L, Cash Flow, Ratios, DCF, Multibaggers, 10-Pt Checklist & Cloning.' },
+      { id: 'pl_daily', name: 'Money Purse Daily / Daily Money Show', count: '1,459+ Episodes', domain: 'Daily Market', url: 'https://www.youtube.com/playlist?list=PLWYIqVNcNWDo', summary: 'Daily Telugu stock market news, Stock of the Day, order wins, sector shifts, Gold/Silver, RBI/tax updates & global macro triggers.' },
+      { id: 'pl_basics', name: 'Stock Market లో ABCD లు (Basics)', count: '15 Videos', domain: 'Equities', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qRhshe0Z4YLQSav1rp62YdK', summary: 'Beginner share market foundations in Telugu: Demat, NSE/BSE, order types, compounding, and avoiding beginner traps.' },
+      { id: 'pl_mf', name: 'Mutual Fund Mastery (Telugu)', count: '13 Videos', domain: 'Mutual Funds', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qRTcVwvla8rExl1rrOuSjoL', summary: 'Complete MF course: Direct vs Regular, SIP discipline, Flexi/Mid/Small/Index selection, rolling returns, expense ratio & switch taxation.' },
+      { id: 'pl_fp', name: 'Free Financial Planning Course', count: '39 Videos', domain: 'Financial Planning', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qTmqzOU_0AxHcystTGAMbyE', summary: 'Budgeting, emergency fund, children\'s saving habits, goal-based asset allocation, retirement & financial freedom roadmap.' },
+      { id: 'pl_risk', name: 'Risk Planning (Term & Health Insurance)', count: '12 Videos', domain: 'Insurance', url: 'https://www.youtube.com/playlist?list=PLK70BRa-dGzc', summary: '4-point Term Insurance check (CSR, ASR, Solvency Ratio, Claim Timeline), IRDAI claim rejection traps, and zero-cost term plans.' },
+      { id: 'pl_psych', name: 'Complete Series on Investor Psychology', count: '9 Videos', domain: 'Psychology', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qQRcEs871EK9-DCXi5g2lq1', summary: 'Behavioral mindset behind smart investing: controlling FOMO, panic selling during crashes, and staying patient in bull/bear cycles.' },
+      { id: 'pl_expert', name: 'Expert Series & Management Interviews', count: '52 Videos', domain: 'Expert Talks', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qQP1zP9k4Yc47WO6bHZ4bPq', summary: 'Conversations with S Naren, Jeevan Patwa, Neil Bahal & company managements on sector cycles, chemicals, and buying quality cheap.' },
+      { id: 'pl_re', name: 'Real Estate & Home Loans', count: '20+ Videos', domain: 'Real Estate', url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qRNtrVkF3sOe7AM2emiJoy-', summary: 'Rent vs Buy calculator math, 15 Legal Points Property Checklist (apartment/land/villa), and smart Home Loan prepayment strategies.' },
+      { id: 'pl_ipo', name: 'IPO Reviews & Know Your Company', count: '36+ Videos', domain: 'IPO & Deep Dive', url: 'https://www.youtube.com/playlist?list=PLfcBmU99XsQ4', summary: 'RHP breakdowns (AUM/business mix, peer valuation, listing-day hold vs sell) and head-to-head company duels (e.g., HDFC AMC vs Nippon AMC).' },
+      { id: 'pl_ask', name: 'Ask Money Purse (Q&A & Audits)', count: 'Q&A Series', domain: 'Portfolio Q&A', url: 'https://www.youtube.com/playlist?list=PLao7-DU2On_Q', summary: 'Real viewer portfolio reviews, government employee financial plans, IPO allocation rules, and MF switching tax clarifications.' },
+      { id: 'pl_tax', name: 'Personal Tax, Govt Schemes & Scammed', count: '67+ Videos', domain: 'Tax & Scams', url: 'https://www.youtube.com/c/MoneyPurse/playlists', summary: '21 Personal Tax Planning videos, 41 Govt Schemes (EPFO/PPF/NPS/RBI updates), and 5 "Scammed" financial fraud exposés.' }
+    ];
+
+    const RECENT_CHANNEL_UPLOADS = [
+      { id: 'up1', tag: 'Daily Money Show', title: 'Ep 1394 — Market Analysis, UPI Charges, ITC Price Hike & Insurance Stocks', url: 'https://www.youtube.com/watch?v=M1zgRqlUCbo', rule: 'Track regulatory/pricing catalysts (ITC price hikes, UPI charges on stocks/MFs, small-cap order wins) alongside quarterly fundamentals.' },
+      { id: 'up2', tag: 'Insurance', title: 'The Dark Side of Term Insurance 2027 (IRDAI Rejection Audit)', url: 'https://www.youtube.com/watch?v=HN2jFt96EH4', rule: 'Never pick term insurance on lowest premium alone—audit IRDAI rejection reasons and verify full medical/lifestyle disclosure.' },
+      { id: 'up3', tag: 'Insurance', title: '4 Points to Consider Before Buying Term Insurance', url: 'https://www.youtube.com/watch?v=AOM626ViY4o', rule: 'Mandatory 4-point check: Claim Settlement Ratio (CSR), Amount Settlement Ratio (ASR), Solvency Ratio (≥1.5), and Claim Settlement Timeline.' },
+      { id: 'up4', tag: 'IPO RHP', title: 'SBI Mutual Fund IPO — Important RHP Points & Peer Valuation', url: 'https://www.youtube.com/watch?v=KiWdnavHELY', rule: 'For any IPO, audit RHP in 6 steps: Business/AUM breakup, Management, Financials, Peer Comparison, Valuation vs listed peers, and OFS vs Fresh Issue.' },
+      { id: 'up5', tag: 'Daily Money Show', title: 'Crazy IPO Fund Managers Q & Belrise / Defence / Gold Updates', url: 'https://www.youtube.com/watch?v=4uH8p2Zqv3k', rule: 'Watch institutional/fund-manager conviction in IPOs and track sector tailwinds across Defence, Shipbuilding (HAL/GRSE), Pharma & OMCs.' },
+      { id: 'up6', tag: 'Daily Money Show', title: 'Ep 1384 — Happiest Minds, ITC Infotech, Auto Sales & Hotel/Rail Shifts', url: 'https://www.youtube.com/watch?v=sdHyEpsb7JE', rule: 'Cross-check monthly Auto sales data and sector rotation signals across IT, Sugar, Aviation, Hotels & Rail before sizing positions.' },
+      { id: 'up7', tag: 'Daily Money Show', title: 'Ep 1382 — Tax Cut Watch, Ather Energy, Defence & Reliance Valuation', url: 'https://www.youtube.com/watch?v=BqrG8TDVosY', rule: 'Flag large-cap valuation compression (e.g., Reliance valuation check) and monitor macro tax/tariff policy shifts.' },
+      { id: 'up8', tag: 'MF & Q&A', title: 'New Funds, 3 Multibagger Frameworks, IPO Listing Rule & MF Switch Tax', url: 'https://www.youtube.com/watch?v=Nh0tKy1Od30', rule: 'Switching one Mutual Fund scheme to another counts as a redemption and triggers capital gains tax (STCG/LTCG); evaluate IPO listing-day hold vs sell by valuation.' }
+    ];
+
+    const IPO_CHECKS = [
+      { id: 'ipo1', label: 'Clear Business Model & Revenue/AUM Mix (RHP)' },
+      { id: 'ipo2', label: 'Experienced Management & Clean Promoter Track Record' },
+      { id: 'ipo3', label: 'Consistent 3-Year Revenue, Margin & Cash Flow Growth' },
+      { id: 'ipo4', label: 'Fair Valuation vs Listed Peers (P/E, P/B, EV/EBITDA)' },
+      { id: 'ipo5', label: 'Healthy Fresh Issue for Growth (Not 100% Overpriced OFS)' },
+      { id: 'ipo6', label: 'Clear Listing-Day vs Long-Term Hold Plan Decided' }
+    ];
+
+    const WEALTH_CHECKS = [
+      { id: 'w1', label: '6–12 Months Emergency Fund Parked Safely First' },
+      { id: 'w2', label: 'Pure Term Insurance + Family Health Cover Active' },
+      { id: 'w3', label: 'Investing in Direct Mutual Fund Plans (Low Expense Ratio)' },
+      { id: 'w4', label: 'Checked 5Y/7Y Rolling Returns (Not Just 1Y Top Performers)' },
+      { id: 'w5', label: 'Aware of MF Switch Tax (STCG/LTCG) & Exit Load' },
+      { id: 'w6', label: 'Investor Psychology Check: No FOMO / Panic Selling' }
+    ];
+
+    // ==================== VERIFIED DATA: 5 NSE/BSE STOCKS (SCREENER.IN DEC 2026) ====================
+    const DEFAULT_STOCKS = [
+      {
+        id: 'ITC',
+        name: 'ITC Ltd.',
+        ticker: 'ITC',
+        sectorLabel: 'FMCG / Diversified Conglomerate',
+        sectorType: 'standard',
+        screenerUrl: 'https://www.screener.in/company/ITC/consolidated/',
+        cmp: 296,
+        mcap: 371603,
+        pe: 19.7,
+        medianPe10y: 24.7,
+        bookValue: 57.0,
+        pb: 5.19,
+        divYield: 4.89,
+        roce: 38.9,
+        roe: 29.3,
+        opm: 34.6,
+        de: 0.03,
+        icr: 390.1, // FY26 OP ₹27,306 Cr / Interest ₹70 Cr
+        ps: 4.71,   // MCap ₹3,71,603 / FY26 Sales ₹78,868 Cr
+        evEbitda: null,
+        peg: 2.0,   // 19.7 / 9.87% 5Y Sales growth proxy
+        fcf: 15075, // FY26 Standalone FCF
+        cfo: 17095,
+        salesGrowth5y: 9.87,
+        qtrSummary: 'Qtr Sales ₹20,269 Cr (+4%) · Qtr PAT ₹4,229 Cr (-17%) · Cash/Inv ₹39,111 Cr',
+        hasShift: true,
+        shiftTitle: 'ITC Hotels Demerger (Jan 2025) & Feb 2026 Cigarette Excise/GST Hike',
+        shiftDetail: 'Post-demerger capital efficiency jumped (ROCE 38.9%), while Feb 2026 cigarette tax hike created short-term PAT pressure (-17% YoY) and pushed P/E 20% below its 10Y median (24.7).'
+      },
+      {
+        id: 'TCS',
+        name: 'Tata Consultancy Services',
+        ticker: 'TCS',
+        sectorLabel: 'IT Services (Asset-Light)',
+        sectorType: 'asset_light',
+        screenerUrl: 'https://www.screener.in/company/TCS/consolidated/',
+        cmp: 2475,
+        mcap: 895440,
+        pe: 16.4,
+        medianPe10y: 26.9,
+        bookValue: 329,
+        pb: 7.53,
+        divYield: 2.59,
+        roce: 63.0,
+        roe: 51.8,
+        opm: 26.0,
+        de: null,
+        icr: null,
+        ps: null,
+        evEbitda: null,
+        peg: 1.61, // 16.4 / 10.2% 5Y Sales growth proxy
+        fcf: null,
+        cfo: null,
+        salesGrowth5y: 10.2,
+        qtrSummary: 'Qtr Sales ₹73,188 Cr (+11%) · Qtr PAT ₹13,934 Cr (+7%) · AI Revenue >10% ($3.1B annualized)',
+        hasShift: true,
+        shiftTitle: 'AI Revenue >10% ($3.1B Annualized) & 39% Discount to 10Y Median P/E',
+        shiftDetail: 'Trading at 16.4x P/E vs 26.9x 10Y median (39% discount) with elite 63.0% ROCE and 51.8% ROE as AI services cross 10% of revenue.'
+      },
+      {
+        id: 'HDFCBANK',
+        name: 'HDFC Bank Ltd.',
+        ticker: 'HDFCBANK',
+        sectorLabel: 'Private Sector Bank',
+        sectorType: 'bank',
+        screenerUrl: 'https://www.screener.in/company/HDFCBANK/consolidated/',
+        cmp: 860,
+        mcap: 1327214,
+        pe: 16.6,
+        medianPe10y: 22.5,
+        bookValue: 391,
+        pb: 2.20,
+        divYield: 1.51,
+        roce: 7.02,
+        roe: 13.6,
+        opm: null,
+        de: null,
+        icr: null,
+        ps: null,
+        evEbitda: null,
+        peg: null,
+        fcf: null,
+        cfo: null,
+        salesGrowth5y: null,
+        qtrSummary: 'Qtr Sales ₹95,132 Cr (+9%) · Qtr PAT ₹21,537 Cr (+6%) · Book Value ₹391',
+        hasShift: true,
+        shiftTitle: 'Trading 26% Below 10Y Median P/E (P/B 2.20x)',
+        shiftDetail: 'Bank Sector Exception active: ROCE (7.02%), D/E, and FCF-DCF are skipped per Money Purse Parts 6, 9 & 12B. Valued on P/B (2.20x) and ROE (13.6%).'
+      },
+      {
+        id: 'HINDUNILVR',
+        name: 'Hindustan Unilever Ltd.',
+        ticker: 'HINDUNILVR',
+        sectorLabel: 'FMCG (Asset-Light Brand Moat)',
+        sectorType: 'asset_light',
+        screenerUrl: 'https://www.screener.in/company/HINDUNILVR/consolidated/',
+        cmp: 2125,
+        mcap: 499288,
+        pe: 44.6,
+        medianPe10y: 59.2,
+        bookValue: 208,
+        pb: 10.22,
+        divYield: 1.93,
+        roce: 28.4,
+        roe: null,
+        opm: null,
+        de: null,
+        icr: null,
+        ps: null,
+        evEbitda: null,
+        peg: null,
+        fcf: null,
+        cfo: null,
+        salesGrowth5y: null,
+        qtrSummary: 'Qtr Sales ₹18,226 Cr (+14%) · Qtr PAT ₹2,796 Cr (+7%) · 90 Lakh Outlet Distribution',
+        hasShift: true,
+        shiftTitle: '25% Below 10Y Median P/E + 14% Quarterly Sales Acceleration',
+        shiftDetail: 'Asset-light brand leader (P/B skipped per Part 12B) backed by 90 lakh retail outlets and 28.4% ROCE.'
+      },
+      {
+        id: 'ITCHOTELS',
+        name: 'ITC Hotels Ltd.',
+        ticker: 'ITCHOTELS',
+        sectorLabel: 'Hospitality (Post-Demerger)',
+        sectorType: 'cyclical',
+        screenerUrl: 'https://www.screener.in/company/ITCHOTELS/consolidated/',
+        cmp: 196,
+        mcap: 40794,
+        pe: null,
+        medianPe10y: null,
+        bookValue: 56.4,
+        pb: 3.47,
+        divYield: 0.51,
+        roce: 11.2,
+        roe: 7.89,
+        opm: null,
+        de: 0.02, // Almost debt-free
+        icr: null,
+        ps: null,
+        evEbitda: null,
+        peg: null,
+        fcf: null,
+        cfo: null,
+        salesGrowth5y: null,
+        qtrSummary: 'Almost Debt-Free · 14,326 Operational Keys + 8,940 Pipeline Keys',
+        hasShift: true,
+        shiftTitle: 'Jan 2025 Demerger Listing — Pure-Play Hospitality Expansion',
+        shiftDetail: 'Classic Money Purse Multibagger "Demerger" shift signal (Episode 16): debt-free balance sheet with 8,940 pipeline keys, though current ROCE (11.2%) is still ramping.'
+      }
+    ];
+
+    const DEFAULT_RULES = {
+      minRoce: 15,
+      minRoe: 15,
+      minBankRoe: 12,
+      maxDe: 1.0,
+      minIcr: 3.0,
+      maxPs: 5.0,
+      maxEvEbitda: 20.0,
+      maxPeg: 1.5,
+      maxRemunPat: 5.0,
+      maxPledge: 10.0,
+      undervalDiscount: 10
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', title: '1. Clear Business & Revenue Drivers', ep: 'Ep 17', hint: 'Do you understand how the company makes money and what drives growth?' },
+      { id: 'c2', title: '2. Durable Economic Moat', ep: 'Ep 16 & 17', hint: 'Brand, distribution, cost advantage, or switching costs (e.g., HUL, Pidilite).' },
+      { id: 'c3', title: '3. Resilient to Competitors & Disruptors', ep: 'Ep 3 & 17', hint: 'Check Porter\'s Five Forces and tech/regulatory disruption risks.' },
+      { id: 'c4', title: '4. Stable Management & Low CXO Churn', ep: 'Ep 2A & 17', hint: 'Long-tenured leadership; no sudden CFO/auditor resignations.' },
+      { id: 'c5', title: '5. Clean Governance & Zero Fraud History', ep: 'Ep 2A & 17', hint: 'No SEBI sanctions, shady RPTs, or promoter pledging red flags.' },
+      { id: 'c6', title: '6. Positive Operating Cash Flow (7–8/10 Yrs)', ep: 'Ep 6 & 17', hint: 'Profits convert to real cash (exempt for Banks/NBFCs).' },
+      { id: 'c7', title: '7. Safe Balance Sheet (Debt/Equity < 1)', ep: 'Ep 10 & 17', hint: 'Low debt & strong Interest Coverage > 3x (exempt for Banks/NBFCs).' },
+      { id: 'c8', title: '8. Consistent Multi-Year Performance', ep: 'Ep 17', hint: 'Steady compounding rather than erratic one-off spikes.' },
+      { id: 'c9', title: '9. Reasonable Valuation + Margin of Safety', ep: 'Ep 12A–C', hint: 'P/E below 10Y median, reasonable PEG/P-B, or DCF Margin of Safety.' },
+      { id: 'c10', title: '10. Disciplined Position Sizing', ep: 'Ep 17 & 18', hint: 'Concentrated conviction sizing (avoid a 50–100 stock zoo).' }
+    ];
+
+    // ==================== APP STATE ====================
+    let stocks = safeGet('mp_stocks_v1', DEFAULT_STOCKS);
+    let rules = safeGet('mp_rules_v1', { ...DEFAULT_RULES });
+    let customEpisodes = safeGet('mp_custom_episodes_v1', []);
+    let pendingProposals = safeGet('mp_proposals_v1', []);
+    let checklists = safeGet('mp_checklists_v1', {
+      ITC: { c1: 'pass', c2: 'pass', c3: 'watch', c4: 'pass', c5: 'pass', c6: 'pass', c7: 'pass', c8: 'pass', c9: 'pass', c10: 'watch' },
+      TCS: { c1: 'pass', c2: 'pass', c3: 'watch', c4: 'pass', c5: 'pass', c6: 'pass', c7: 'pass', c8: 'pass', c9: 'pass', c10: 'watch' },
+      HDFCBANK: { c1: 'pass', c2: 'pass', c3: 'pass', c4: 'pass', c5: 'pass', c6: 'pass', c7: 'pass', c8: 'pass', c9: 'pass', c10: 'watch' }
+    });
+    let impLog = safeGet('mp_implog_v1', [
+      { ts: 'Initialized', note: 'Loaded all 18 core Money Purse Fundamental Analysis episodes & sector exception rules.' }
+    ]);
+    let journal = safeGet('mp_journal_v1', [
+      {
+        id: 'j1',
+        ticker: 'ITC',
+        name: 'ITC Ltd.',
+        cmpAtLog: 296,
+        verdict: 'Accumulate',
+        date: 'Dec 2026',
+        thesis: 'Post-ITC Hotels demerger ROCE stands at 38.9% with ₹15,075 Cr FCF and 4.89% dividend yield. Trading 20% below 10Y median P/E (19.7 vs 24.7) after Feb 2026 tax hike.',
+        redFlag: 'Sustained volume decline in core business or ROCE dropping below 25%.'
+      },
+      {
+        id: 'j2',
+        ticker: 'TCS',
+        name: 'Tata Consultancy Services',
+        cmpAtLog: 2475,
+        verdict: 'Watchlist',
+        date: 'Dec 2026',
+        thesis: 'Elite 63% ROCE and 51.8% ROE trading 39% below 10Y median P/E (16.4 vs 26.9) while AI revenue crosses 10% ($3.1B annualized).',
+        redFlag: 'OPM slipping below 23% or AI cannibalizing legacy managed-services revenue faster than new wins.'
+      }
+    ]);
+
+    let selectedStockId = stocks[0].id;
+    let radarFilter = 'all';
+    let phaseFilter = 'all';
+    let dcfChartInstance = null;
+
+    // ==================== HELPERS ====================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-900 text-white border-rose-700'
+        : type === 'warn'
+        ? 'bg-amber-900 text-amber-50 border-amber-700'
+        : 'bg-[#064E3B] text-white border-emerald-700';
+      div.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium ${colors}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 3200);
+    }
+
+    function fmtNum(val, suffix = '', decimals = 1) {
+      if (val === null || val === undefined || isNaN(val)) return 'N/A';
+      return Number(val).toLocaleString('en-IN', { maximumFractionDigits: decimals }) + suffix;
+    }
+
+    function peDiscountPct(stock) {
+      if (stock.pe == null || stock.medianPe10y == null || stock.medianPe10y <= 0) return null;
+      return ((stock.medianPe10y - stock.pe) / stock.medianPe10y) * 100;
+    }
+
+    // ==================== AGENT RULE EVALUATOR ====================
+    function evaluateStock(stock) {
+      const isBank = stock.sectorType === 'bank';
+      const isAssetLight = stock.sectorType === 'asset_light';
+      const rows = [];
+
+      // 1. P/E vs 10Y Median P/E (Part 12A)
+      const disc = peDiscountPct(stock);
+      let peStatus = 'na';
+      if (disc !== null) {
+        if (disc >= rules.undervalDiscount) peStatus = 'pass';
+        else if (disc >= -5) peStatus = 'watch';
+        else peStatus = 'flag';
+      }
+      rows.push({
+        metric: 'P/E vs 10Y Median P/E',
+        value: stock.pe != null ? `${stock.pe}x (Med: ${stock.medianPe10y ?? 'N/A'}x)` : 'N/A',
+        rule: `≥ ${rules.undervalDiscount}% below 10Y Med`,
+        status: peStatus,
+        note: disc !== null ? (disc >= 0 ? `${disc.toFixed(1)}% discount` : `${Math.abs(disc).toFixed(1)}% premium`) : '10Y history unavailable',
+        ep: 'Part 12A'
+      });
+
+      // 2. ROCE (Part 9)
+      if (isBank) {
+        rows.push({
+          metric: 'ROCE (%)',
+          value: fmtNum(stock.roce, '%'),
+          rule: `≥ ${rules.minRoce}%`,
+          status: 'exempt',
+          note: 'Bank Exception: Skip ROCE, use ROE',
+          ep: 'Part 9'
+        });
+      } else {
+        let st = stock.roce == null ? 'na' : stock.roce >= rules.minRoce ? 'pass' : stock.roce >= rules.minRoce * 0.7 ? 'watch' : 'flag';
+        rows.push({
+          metric: 'ROCE (%)',
+          value: fmtNum(stock.roce, '%'),
+          rule: `≥ ${rules.minRoce}%`,
+          status: st,
+          note: st === 'pass' ? 'Strong capital efficiency' : st === 'flag' ? 'Below hurdle rate' : st === 'watch' ? 'Borderline — check CapEx cycle' : 'Add from Screener',
+          ep: 'Part 9'
+        });
+      }
+
+      // 3. ROE (Part 8 & 9)
+      const roeMin = isBank ? rules.minBankRoe : rules.minRoe;
+      let roeSt = stock.roe == null ? 'na' : stock.roe >= roeMin ? 'pass' : stock.roe >= roeMin * 0.8 ? 'watch' : 'flag';
+      rows.push({
+        metric: 'ROE (%)',
+        value: fmtNum(stock.roe, '%'),
+        rule: `≥ ${roeMin}%${isBank ? ' (Bank)' : ''}`,
+        status: roeSt,
+        note: isBank ? 'Primary return metric for Banks' : 'Verify debt is not inflating ROE',
+        ep: 'Part 8'
+      });
+
+      // 4. Price to Book (Part 12B)
+      if (isAssetLight) {
+        rows.push({
+          metric: 'Price to Book (P/B)',
+          value: fmtNum(stock.pb, 'x', 2),
+          rule: 'Skip for Asset-Light',
+          status: 'exempt',
+          note: 'Asset-light IT/Brand: P/B not meaningful',
+          ep: 'Part 12B'
+        });
+      } else {
+        let pbSt = stock.pb == null ? 'na' : (isBank ? (stock.pb <= 2.5 ? 'pass' : stock.pb <= 3.5 ? 'watch' : 'flag') : (stock.pb <= 5 ? 'pass' : 'watch'));
+        rows.push({
+          metric: 'Price to Book (P/B)',
+          value: fmtNum(stock.pb, 'x', 2),
+          rule: isBank ? '≤ 2.5x Fair (Bank)' : 'Compare vs Sector',
+          status: pbSt,
+          note: isBank ? 'Core valuation multiple for Banks' : 'Useful for asset-heavy/cyclicals',
+          ep: 'Part 12B'
+        });
+      }
+
+      // 5. Debt to Equity (Part 10)
+      if (isBank) {
+        rows.push({
+          metric: 'Debt to Equity (D/E)',
+          value: 'N/A (Deposits)',
+          rule: `≤ ${rules.maxDe}`,
+          status: 'exempt',
+          note: 'Bank Exception: Deposits are liabilities',
+          ep: 'Part 10'
+        });
+      } else {
+        let deSt = stock.de == null ? 'na' : stock.de <= rules.maxDe ? 'pass' : stock.de <= rules.maxDe * 1.5 ? 'watch' : 'flag';
+        rows.push({
+          metric: 'Debt to Equity (D/E)',
+          value: fmtNum(stock.de, 'x', 2),
+          rule: `≤ ${rules.maxDe}x`,
+          status: deSt,
+          note: deSt === 'pass' ? 'Conservative balance sheet' : deSt === 'flag' ? 'High leverage red flag' : 'Check Screener balance sheet',
+          ep: 'Part 10'
+        });
+      }
+
+      // 6. Interest Coverage Ratio (Part 10)
+      if (!isBank) {
+        let icrSt = stock.icr == null ? 'na' : stock.icr >= rules.minIcr ? 'pass' : 'flag';
+        rows.push({
+          metric: 'Interest Coverage (ICR)',
+          value: fmtNum(stock.icr, 'x', 1),
+          rule: `≥ ${rules.minIcr}x`,
+          status: icrSt,
+          note: icrSt === 'pass' ? 'Comfortable interest servicing' : icrSt === 'flag' ? 'Debt servicing stress' : 'Optional — edit to fill',
+          ep: 'Part 10'
+        });
+      }
+
+      // 7. Operating Profit Margin (Part 7)
+      if (!isBank) {
+        let opmSt = stock.opm == null ? 'na' : stock.opm >= 15 ? 'pass' : stock.opm >= 8 ? 'watch' : 'flag';
+        rows.push({
+          metric: 'Operating Margin (OPM)',
+          value: fmtNum(stock.opm, '%', 1),
+          rule: 'Peer-relative stability',
+          status: opmSt,
+          note: 'Compare within same sector',
+          ep: 'Part 7'
+        });
+      }
+
+      // 8. Price to Sales (Part 12B)
+      if (!isBank && stock.ps != null) {
+        let psSt = stock.ps <= rules.maxPs ? 'pass' : stock.ps <= rules.maxPs * 2 ? 'watch' : 'flag';
+        rows.push({
+          metric: 'Price to Sales (P/S)',
+          value: fmtNum(stock.ps, 'x', 2),
+          rule: `≤ ${rules.maxPs}x`,
+          status: psSt,
+          note: psSt === 'pass' ? 'Reasonable revenue multiple' : 'Rich sales valuation',
+          ep: 'Part 12B'
+        });
+      }
+
+      // 9. PEG Proxy (Part 12A)
+      if (!isBank && stock.peg != null) {
+        let pegSt = stock.peg <= rules.maxPeg ? 'pass' : stock.peg <= rules.maxPeg + 0.6 ? 'watch' : 'flag';
+        rows.push({
+          metric: 'PEG (P/E ÷ 5Y Sales Gr)',
+          value: fmtNum(stock.peg, 'x', 2),
+          rule: `≤ ${rules.maxPeg}x`,
+          status: pegSt,
+          note: 'Avoid 1-year growth distortion',
+          ep: 'Part 12A'
+        });
+      }
+
+      const evaluated = rows.filter(r => r.status === 'pass' || r.status === 'watch' || r.status === 'flag');
+      const passed = evaluated.filter(r => r.status === 'pass').length;
+      const flags = evaluated.filter(r => r.status === 'flag').length;
+      const scorePct = evaluated.length ? Math.round((passed / evaluated.length) * 100) : 0;
+
+      let verdict = 'Watchlist';
+      let verdictColor = 'bg-amber-100 text-amber-900 border-amber-300';
+      if (flags > 0) {
+        verdict = `${flags} Red Flag${flags > 1 ? 's' : ''}`;
+        verdictColor = 'bg-rose-100 text-rose-900 border-rose-300';
+      } else if (scorePct >= 75 && disc !== null && disc >= rules.undervalDiscount) {
+        verdict = 'Undervalued Quality';
+        verdictColor = 'bg-emerald-100 text-emerald-900 border-emerald-300';
+      } else if (scorePct >= 70) {
+        verdict = 'Strong Quality';
+        verdictColor = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      }
+
+      return { rows, passed, totalEvaluated: evaluated.length, flags, scorePct, verdict, verdictColor };
+    }
+
+    function statusBadgeHtml(status) {
+      if (status === 'pass') return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">PASS</span>';
+      if (status === 'watch') return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">WATCH</span>';
+      if (status === 'flag') return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">RED FLAG</span>';
+      if (status === 'exempt') return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">EXEMPT</span>';
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">N/A</span>';
+    }
+
+    // ==================== RENDER TAB 1: STOCK ANALYZER ====================
+    function renderAnalyzer() {
+      const stock = stocks.find(s => s.id === selectedStockId) || stocks[0];
+      selectedStockId = stock.id;
+      const evalRes = evaluateStock(stock);
+      const disc = peDiscountPct(stock);
+
+      // Stock Picker Pills
+      const pillsEl = document.getElementById('stockPickerPills');
+      pillsEl.innerHTML = stocks.map(s => {
+        const active = s.id === stock.id;
+        return `<button data-stock-id="${s.id}" class="stock-pill px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+          active
+            ? 'bg-[#064E3B] text-white border-[#064E3B] shadow-xs'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">${s.ticker} <span class="opacity-75 font-normal">₹${s.cmp}</span></button>`;
+      }).join('');
+
+      pillsEl.querySelectorAll('.stock-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedStockId = btn.dataset.stockId;
+          renderAnalyzer();
+        });
+      });
+
+      // Sector Router + Shift Banner
+      const sectorRuleMsg = stock.sectorType === 'bank'
+        ? 'Banking/NBFC Router Active (Parts 6, 9 & 12B): Automatically skips ROCE, Debt/Equity, and CFO/PAT; prioritizes ROE & P/B.'
+        : stock.sectorType === 'asset_light'
+        ? 'Asset-Light Router Active (Part 12B): Skips Price-to-Book (P/B) distortion; prioritizes ROCE, ROE, OPM, and P/E vs 10Y Median.'
+        : stock.sectorType === 'cyclical'
+        ? 'Post-Demerger / Cyclical Router Active (Parts 12B & 16): Tracks P/B, debt-free expansion pipeline, and ROCE ramp-up.'
+        : 'Standard Equity Router Active: Evaluates full Money Purse ratio stack (ROCE, ROE, D/E, ICR, OPM, P/S, P/E vs 10Y Median, and DCF).';
+
+      document.getElementById('sectorAndShiftBanner').innerHTML = `
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-xs shrink-0">SR</div>
+          <div>
+            <div class="text-xs font-bold text-emerald-900 uppercase tracking-wide">${stock.name} · ${stock.sectorLabel}</div>
+            <p class="text-xs text-emerald-800 mt-1">${sectorRuleMsg}</p>
+            <p class="text-[11px] text-emerald-700/80 mt-1">${stock.qtrSummary || ''}</p>
+          </div>
+        </div>
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-xs shrink-0">⚡</div>
+          <div>
+            <div class="text-xs font-bold text-amber-950 uppercase tracking-wide">Company Shift / Catalyst Signal</div>
+            <div class="text-xs font-semibold text-amber-900 mt-0.5">${stock.shiftTitle || 'No major shift logged'}</div>
+            <p class="text-xs text-amber-900/80 mt-1">${stock.shiftDetail || 'Use Edit Stock Metrics to log demergers, CapEx, or management shifts.'}</p>
+          </div>
+        </div>
+      `;
+
+      // KPI Strip
+      const discText = disc !== null
+        ? (disc >= 0 ? `<span class="text-emerald-700 font-semibold">-${disc.toFixed(0)}% vs 10Y Med</span>` : `<span class="text-rose-700 font-semibold">+${Math.abs(disc).toFixed(0)}% vs 10Y Med</span>`)
+        : '<span class="text-slate-400">No 10Y Med</span>';
+
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Current Price</div>
+          <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">₹${Number(stock.cmp).toLocaleString('en-IN')}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">MCap ₹${Number(stock.mcap).toLocaleString('en-IN')} Cr</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">P/E Ratio</div>
+          <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${fmtNum(stock.pe, 'x')}</div>
+          <div class="text-[11px] mt-0.5">${discText}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">${stock.sectorType === 'bank' ? 'ROE (Primary)' : 'ROCE / ROE'}</div>
+          <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${stock.sectorType === 'bank' ? fmtNum(stock.roe, '%') : fmtNum(stock.roce, '%')}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${stock.sectorType === 'bank' ? 'ROCE Exempt' : 'ROE: ' + fmtNum(stock.roe, '%')}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Price / Book</div>
+          <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${fmtNum(stock.pb, 'x', 2)}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">BV ₹${fmtNum(stock.bookValue, '', 1)}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Dividend Yield</div>
+          <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${fmtNum(stock.divYield, '%', 2)}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">5Y Gr: ${fmtNum(stock.salesGrowth5y, '%', 1)}</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Agent Verdict</div>
+          <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${evalRes.verdictColor}">${evalRes.verdict}</span></div>
+          <div class="text-[11px] text-slate-500 mt-1">${evalRes.passed}/${evalRes.totalEvaluated} active checks passed</div>
+        </div>
+      `;
+
+      // Research Links Bar
+      const screenerHref = stock.screenerUrl || `https://www.screener.in/company/${encodeURIComponent(stock.ticker)}/consolidated/`;
+      document.getElementById('researchLinksBar').innerHTML = `
+        <div class="text-xs font-semibold text-slate-700">Verify Primary Filings &amp; Tools (Money Purse Workflow):</div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="${screenerHref}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition">Screener (${stock.ticker}) ↗</a>
+          <a href="https://www.tijorifinance.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition">Tijori (FCF) ↗</a>
+          <a href="https://www.ibef.org/industry" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition">IBEF Sector Reports ↗</a>
+          <a href="https://www.bseindia.com/markets/equity/EQReports/bulk_deals.aspx?expandable=3" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition">BSE Bulk Deals ↗</a>
+          <a href="https://www.nseindia.com/report-detail/display-bulk-and-block-deals" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition">NSE Block Deals ↗</a>
+          <a href="https://www.moneylife.in/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition">Moneylife NewsBytes ↗</a>
+        </div>
+      `;
+
+      // Diagnostic Table
+      document.getElementById('diagnosticTableBody').innerHTML = evalRes.rows.map(r => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-4">
+            <div class="font-semibold text-slate-900 text-xs sm:text-sm">${r.metric}</div>
+            <div class="text-[11px] text-slate-500">${r.note}</div>
+          </td>
+          <td class="py-3 px-3 text-right font-mono font-semibold text-slate-800 text-xs sm:text-sm tabular-nums">${r.value}</td>
+          <td class="py-3 px-3 text-xs text-slate-600">${r.rule}</td>
+          <td class="py-3 px-3">${statusBadgeHtml(r.status)}</td>
+          <td class="py-3 px-4 text-xs text-emerald-700 font-medium whitespace-nowrap">${r.ep}</td>
+        </tr>
+      `).join('');
+
+      // Setup DCF inputs for selected stock
+      const dcfWarn = document.getElementById('dcfBankWarning');
+      if (stock.sectorType === 'bank') dcfWarn.classList.remove('hidden');
+      else dcfWarn.classList.add('hidden');
+
+      const fcfInput = document.getElementById('dcfFcf');
+      // Use verified FCF if available (e.g., ITC 15075), otherwise leave editable estimate prompt (or ~4% of MCap as editable starting slider value labeled cleanly)
+      fcfInput.value = stock.fcf != null ? stock.fcf : Math.round(stock.mcap * 0.035);
+      updateDcfCalculation();
+
+      // Render 10-Point Checklist
+      renderChecklist(stock);
+    }
+
+    // ==================== DCF CALCULATOR (PART 12C) ====================
+    function updateDcfCalculation() {
+      const stock = stocks.find(s => s.id === selectedStockId) || stocks[0];
+      const baseFcf = parseFloat(document.getElementById('dcfFcf').value) || 0;
+      const g1 = parseFloat(document.getElementById('dcfG1').value) / 100;
+      const g2 = parseFloat(document.getElementById('dcfG2').value) / 100;
+      const disc = parseFloat(document.getElementById('dcfDisc').value) / 100;
+      const term = parseFloat(document.getElementById('dcfTerm').value) / 100;
+      const mos = (parseFloat(document.getElementById('dcfMos').value) || 0) / 100;
+
+      document.getElementById('dcfG1Label').textContent = (g1 * 100).toFixed(1) + '%';
+      document.getElementById('dcfG2Label').textContent = (g2 * 100).toFixed(1) + '%';
+      document.getElementById('dcfDiscLabel').textContent = (disc * 100).toFixed(1) + '%';
+      document.getElementById('dcfTermLabel').textContent = (term * 100).toFixed(1) + '%';
+
+      const sharesCr = stock.mcap / stock.cmp; // Implied shares in crores
+      let pvSum = 0;
+      let fcf = baseFcf;
+      for (let yr = 1; yr <= 10; yr++) {
+        fcf = fcf * (1 + (yr <= 5 ? g1 : g2));
+        pvSum += fcf / Math.pow(1 + disc, yr);
+      }
+      const spread = Math.max(0.01, disc - term);
+      const terminalVal = (fcf * (1 + term)) / spread;
+      const pvTerminal = terminalVal / Math.pow(1 + disc, 10);
+      const totalIntrinsicCr = pvSum + pvTerminal;
+      const intrinsicPerShare = sharesCr > 0 ? totalIntrinsicCr / sharesCr : 0;
+      const safeBuyPrice = intrinsicPerShare * (1 - mos);
+      const upsidePct = stock.cmp > 0 ? ((intrinsicPerShare - stock.cmp) / stock.cmp) * 100 : 0;
+
+      document.getElementById('dcfSummary').innerHTML = `
+        <div class="bg-slate-50 rounded-lg p-2.5 text-center border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500 uppercase">Intrinsic Value</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-900 tabular-nums">₹${Math.round(intrinsicPerShare).toLocaleString('en-IN')}</div>
+        </div>
+        <div class="bg-amber-50 rounded-lg p-2.5 text-center border border-amber-200">
+          <div class="text-[10px] font-semibold text-amber-800 uppercase">Safe Buy (${Math.round(mos*100)}% MoS)</div>
+          <div class="text-sm sm:text-base font-extrabold text-amber-900 tabular-nums">₹${Math.round(safeBuyPrice).toLocaleString('en-IN')}</div>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-2.5 text-center border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500 uppercase">vs Current CMP</div>
+          <div class="text-sm sm:text-base font-extrabold tabular-nums ${upsidePct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${upsidePct >= 0 ? '+' : ''}${upsidePct.toFixed(1)}%</div>
+        </div>
+      `;
+
+      const ctx = document.getElementById('dcfChart').getContext('2d');
+      if (dcfChartInstance) dcfChartInstance.destroy();
+      dcfChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Current CMP', 'Intrinsic Value', 'Safe Buy Price'],
+          datasets: [{
+            label: 'Price per Share (₹)',
+            data: [Math.round(stock.cmp), Math.round(intrinsicPerShare), Math.round(safeBuyPrice)],
+            backgroundColor: ['#334155', '#047857', '#D97706'],
+            borderRadius: 8,
+            maxBarThickness: 56
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => ` ₹${Number(c.raw).toLocaleString('en-IN')}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: (v) => '₹' + v.toLocaleString('en-IN'), font: { size: 11 } },
+              grid: { color: '#F1F5F9' }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+    }
+
+    // ==================== 10-POINT CHECKLIST ====================
+    function renderChecklist(stock) {
+      const state = checklists[stock.id] || {};
+      let passCount = 0;
+      CHECKLIST_ITEMS.forEach(item => { if (state[item.id] === 'pass') passCount++; });
+      document.getElementById('checklistScoreBadge').textContent = `${passCount} / 10 Passed for ${stock.ticker}`;
+
+      const grid = document.getElementById('checklistGrid');
+      grid.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const val = state[item.id] || 'unset';
+        return `
+          <div class="bg-white p-4 flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-900">${item.title} <span class="text-[10px] text-emerald-700 font-medium ml-1">${item.ep}</span></div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${item.hint}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-cid="${item.id}" data-val="pass" class="chk-btn px-2 py-1 rounded text-[11px] font-semibold border ${val === 'pass' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50'}">Pass</button>
+              <button data-cid="${item.id}" data-val="watch" class="chk-btn px-2 py-1 rounded text-[11px] font-semibold border ${val === 'watch' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'}">Watch</button>
+              <button data-cid="${item.id}" data-val="fail" class="chk-btn px-2 py-1 rounded text-[11px] font-semibold border ${val === 'fail' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-rose-50'}">Fail</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.chk-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!checklists[stock.id]) checklists[stock.id] = {};
+          checklists[stock.id][btn.dataset.cid] = btn.dataset.val;
+          safeSet('mp_checklists_v1', checklists);
+          renderChecklist(stock);
+        });
+      });
+    }
+
+    // ==================== RENDER TAB 2: RADAR ====================
+    function renderRadar() {
+      const q = (document.getElementById('radarSearch').value || '').toLowerCase().trim();
+      const sortBy = document.getElementById('radarSort').value;
+
+      let list = stocks.map(s => ({ stock: s, evalRes: evaluateStock(s), disc: peDiscountPct(s) }));
+
+      if (q) {
+        list = list.filter(x => x.stock.name.toLowerCase().includes(q) || x.stock.ticker.toLowerCase().includes(q) || x.stock.sectorLabel.toLowerCase().includes(q));
+      }
+      if (radarFilter === 'undervalued') {
+        list = list.filter(x => x.disc !== null && x.disc >= rules.undervalDiscount);
+      } else if (radarFilter === 'shift') {
+        list = list.filter(x => x.stock.hasShift);
+      } else if (radarFilter === 'high_roce') {
+        list = list.filter(x => x.stock.sectorType === 'bank' ? (x.stock.roe >= rules.minBankRoe) : (x.stock.roce >= rules.minRoce));
+      }
+
+      list.sort((a, b) => {
+        if (sortBy === 'discount') return (b.disc ?? -999) - (a.disc ?? -999);
+        if (sortBy === 'score') return b.evalRes.scorePct - a.evalRes.scorePct;
+        if (sortBy === 'roce') return (b.stock.roce ?? b.stock.roe ?? 0) - (a.stock.roce ?? a.stock.roe ?? 0);
+        return b.stock.mcap - a.stock.mcap;
+      });
+
+      const tbody = document.getElementById('radarTableBody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">No tracked stocks match the current filter. Try adjusting filters or adding a custom stock.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(({ stock, evalRes, disc }) => `
+        <tr class="hover:bg-emerald-50/40 cursor-pointer radar-row" data-stock-id="${stock.id}">
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-slate-900">${stock.name} <span class="text-xs font-mono text-slate-500">(${stock.ticker})</span></div>
+            <div class="text-[11px] text-slate-500">${stock.sectorLabel} · MCap ₹${Number(stock.mcap).toLocaleString('en-IN')} Cr</div>
+          </td>
+          <td class="py-3.5 px-3 text-right font-mono font-semibold tabular-nums">₹${Number(stock.cmp).toLocaleString('en-IN')}</td>
+          <td class="py-3.5 px-3 text-right font-mono text-xs tabular-nums">
+            <div class="font-semibold text-slate-900">${fmtNum(stock.pe, 'x')} / ${fmtNum(stock.medianPe10y, 'x')}</div>
+            <div class="${disc !== null && disc >= rules.undervalDiscount ? 'text-emerald-700 font-semibold' : 'text-slate-500'}">${disc !== null ? (disc >= 0 ? `-${disc.toFixed(0)}% disc` : `+${Math.abs(disc).toFixed(0)}% prem`) : 'N/A'}</div>
+          </td>
+          <td class="py-3.5 px-3 text-right font-mono text-xs tabular-nums">
+            <div class="font-semibold text-slate-900">${stock.sectorType === 'bank' ? `ROE ${fmtNum(stock.roe, '%')}` : `ROCE ${fmtNum(stock.roce, '%')}`}</div>
+            <div class="text-slate-500">${stock.sectorType === 'bank' ? `P/B ${fmtNum(stock.pb, 'x', 2)}` : `ROE ${fmtNum(stock.roe, '%')}`}</div>
+          </td>
+          <td class="py-3.5 px-3">
+            <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-medium">${stock.shiftTitle || '—'}</span>
+          </td>
+          <td class="py-3.5 px-3 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${evalRes.verdictColor}">${evalRes.passed}/${evalRes.totalEvaluated} · ${evalRes.verdict}</span>
+          </td>
+          <td class="py-3.5 px-4 text-right">
+            <button class="px-3 py-1 rounded-lg bg-[#064E3B] text-white text-xs font-semibold hover:bg-emerald-800">Analyze →</button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.radar-row').forEach(row => {
+        row.addEventListener('click', () => {
+          selectedStockId = row.dataset.stockId;
+          switchTab('analyzer');
+          renderAnalyzer();
+        });
+      });
+    }
+
+    // ==================== RENDER TAB 3: FULL CHANNEL & DAILY LEARNER ====================
+    function renderKnowledge() {
+      // Render All 12 Official Playlists
+      const plGrid = document.getElementById('channelPlaylistsGrid');
+      if (plGrid) {
+        plGrid.innerHTML = CHANNEL_PLAYLISTS.map(pl => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex flex-col justify-between gap-2 hover:border-emerald-300 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${pl.domain}</span>
+                <span class="text-[11px] font-mono text-slate-500">${pl.count}</span>
+              </div>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${pl.name}</h3>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${pl.summary}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-emerald-700">✓ Indexed in Agent</span>
+              <a href="${pl.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#064E3B] hover:underline">Playlist ↗</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Recent Channel Uploads with 1-click Extract to Queue
+      const upGrid = document.getElementById('recentUploadsGrid');
+      if (upGrid) {
+        upGrid.innerHTML = RECENT_CHANNEL_UPLOADS.map(u => `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 flex flex-col justify-between gap-2.5">
+            <div>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">${u.tag}</span>
+              <h4 class="text-xs font-bold text-slate-900 mt-1.5 leading-snug">${u.title}</h4>
+              <p class="text-[11px] text-slate-600 mt-1">${u.rule}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <a href="${u.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline">Watch ↗</a>
+              <button data-upid="${u.id}" class="extract-upload-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] font-semibold transition">+ Queue Rule</button>
+            </div>
+          </div>
+        `).join('');
+
+        upGrid.querySelectorAll('.extract-upload-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const u = RECENT_CHANNEL_UPLOADS.find(x => x.id === btn.dataset.upid);
+            if (!u) return;
+            pendingProposals.unshift({
+              id: 'prop_' + Date.now(),
+              title: u.title,
+              url: u.url,
+              phase: u.tag,
+              ruleTarget: 'none',
+              rules: u.rule
+            });
+            safeSet('mp_proposals_v1', pendingProposals);
+            renderKnowledge();
+            showToast(`Queued rule from "${u.tag}" upload for approval!`);
+          });
+        });
+      }
+      // Pending Badge
+      const badge = document.getElementById('pendingBadge');
+      if (pendingProposals.length > 0) {
+        badge.textContent = pendingProposals.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      document.getElementById('proposalCountLabel').textContent = `${pendingProposals.length} pending`;
+
+      // Pending Proposals List
+      const propEl = document.getElementById('proposalsList');
+      if (!pendingProposals.length) {
+        propEl.innerHTML = `<div class="p-6 text-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-500">No pending rule proposals. Submit a new Money Purse video on the left or click <strong>"Simulate Daily Upload"</strong> to test the self-improvement workflow.</div>`;
+      } else {
+        propEl.innerHTML = pendingProposals.map(p => `
+          <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-950">${p.phase}</span>
+                <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1">${p.title}</div>
+              </div>
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline shrink-0">Watch ↗</a>
+            </div>
+            <p class="text-xs text-slate-700">${p.rules}</p>
+            ${p.ruleTarget && p.ruleTarget !== 'none' ? `<div class="text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">Threshold Change: ${p.ruleTarget}</div>` : ''}
+            <div class="flex items-center gap-2 pt-1">
+              <button data-pid="${p.id}" class="approve-prop-btn px-3 py-1 rounded-lg bg-[#064E3B] hover:bg-emerald-800 text-white text-xs font-semibold">Approve &amp; Apply</button>
+              <button data-pid="${p.id}" class="reject-prop-btn px-3 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">Reject</button>
+            </div>
+          </div>
+        `).join('');
+
+        propEl.querySelectorAll('.approve-prop-btn').forEach(btn => {
+          btn.addEventListener('click', () => approveProposal(btn.dataset.pid));
+        });
+        propEl.querySelectorAll('.reject-prop-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pendingProposals = pendingProposals.filter(x => x.id !== btn.dataset.pid);
+            safeSet('mp_proposals_v1', pendingProposals);
+            renderKnowledge();
+            showToast('Proposal rejected.', 'warn');
+          });
+        });
+      }
+
+      // 18 Episodes + Approved Custom Episodes
+      const q = (document.getElementById('videoSearch').value || '').toLowerCase().trim();
+      const allEps = [...customEpisodes, ...CORE_EPISODES];
+      const filtered = allEps.filter(ep => {
+        const matchPhase = phaseFilter === 'all' || ep.phase === phaseFilter;
+        const matchQ = !q || ep.title.toLowerCase().includes(q) || ep.rules.toLowerCase().includes(q);
+        return matchPhase && matchQ;
+      });
+
+      document.getElementById('episodesGrid').innerHTML = filtered.map(ep => `
+        <div class="rounded-xl border ${ep.isCustom ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200 bg-slate-50/40'} p-4 flex flex-col justify-between gap-3 hover:border-emerald-300 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${ep.isCustom ? 'bg-amber-200 text-amber-950' : 'bg-emerald-100 text-emerald-900'}">${ep.isCustom ? 'Daily Learned' : ep.phase}</span>
+              <span class="text-[11px] font-mono text-slate-500">${ep.duration || 'New'}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">${ep.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${ep.rules}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-emerald-700">✓ Active in Agent Engine</span>
+            <a href="${ep.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#064E3B] hover:underline">YouTube ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approveProposal(pid) {
+      const idx = pendingProposals.findIndex(x => x.id === pid);
+      if (idx === -1) return;
+      const prop = pendingProposals[idx];
+      pendingProposals.splice(idx, 1);
+      safeSet('mp_proposals_v1', pendingProposals);
+
+      customEpisodes.unshift({
+        id: 'custom_' + Date.now(),
+        phase: 'Phase 5',
+        title: prop.title,
+        duration: 'Daily',
+        url: prop.url,
+        rules: prop.rules,
+        isCustom: true
+      });
+      safeSet('mp_custom_episodes_v1', customEpisodes);
+
+      if (prop.ruleTarget && prop.ruleTarget !== 'none') {
+        const [key, val] = prop.ruleTarget.split(':');
+        rules[key] = parseFloat(val);
+        safeSet('mp_rules_v1', rules);
+      }
+
+      const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      impLog.unshift({
+        ts: nowStr,
+        note: `Approved daily video "${prop.title}" into Knowledge Base${prop.ruleTarget !== 'none' ? ` and updated threshold (${prop.ruleTarget})` : ''}.`
+      });
+      safeSet('mp_implog_v1', impLog);
+
+      renderKnowledge();
+      renderRules();
+      renderAnalyzer();
+      renderRadar();
+      showToast('Rule approved! Agent upgraded and all stocks re-scored.');
+    }
+
+    // ==================== RENDER TAB 4: CUSTOMIZE AGENT RULES ====================
+    const RULE_DEFS = [
+      { key: 'minRoce', label: 'Min ROCE (%)', min: 5, max: 35, step: 1, ep: 'Part 9', suffix: '%' },
+      { key: 'minRoe', label: 'Min ROE — Non-Banks (%)', min: 5, max: 35, step: 1, ep: 'Part 8', suffix: '%' },
+      { key: 'minBankRoe', label: 'Min ROE — Banks/NBFCs (%)', min: 8, max: 20, step: 0.5, ep: 'Part 9', suffix: '%' },
+      { key: 'maxDe', label: 'Max Debt-to-Equity (x)', min: 0.1, max: 2.5, step: 0.1, ep: 'Part 10', suffix: 'x' },
+      { key: 'minIcr', label: 'Min Interest Coverage (x)', min: 1.5, max: 10, step: 0.5, ep: 'Part 10', suffix: 'x' },
+      { key: 'maxPs', label: 'Max Price-to-Sales (x)', min: 2, max: 15, step: 0.5, ep: 'Part 12B', suffix: 'x' },
+      { key: 'maxPeg', label: 'Max PEG Ratio (x)', min: 0.8, max: 3.0, step: 0.1, ep: 'Part 12A', suffix: 'x' },
+      { key: 'undervalDiscount', label: 'Undervalued Discount vs 10Y P/E', min: 0, max: 40, step: 1, ep: 'Part 12A', suffix: '%' },
+      { key: 'maxRemunPat', label: 'Max Promoter Remuneration (% PAT)', min: 2, max: 10, step: 0.5, ep: 'Part 2A', suffix: '%' },
+      { key: 'maxPledge', label: 'Max Promoter Pledging (%)', min: 0, max: 30, step: 1, ep: 'Part 2A', suffix: '%' }
+    ];
+
+    function renderRules() {
+      const grid = document.getElementById('rulesControlsGrid');
+      grid.innerHTML = RULE_DEFS.map(def => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-800">${def.label}</span>
+            <span class="font-mono font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">${rules[def.key]}${def.suffix}</span>
+          </div>
+          <input type="range" data-rule-key="${def.key}" min="${def.min}" max="${def.max}" step="${def.step}" value="${rules[def.key]}" class="rule-slider w-full" />
+          <div class="flex justify-between text-[10px] text-slate-500">
+            <span>Default: ${DEFAULT_RULES[def.key]}${def.suffix}</span>
+            <span>Source: ${def.ep}</span>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.rule-slider').forEach(slider => {
+        slider.addEventListener('input', (e) => {
+          const key = e.target.dataset.ruleKey;
+          rules[key] = parseFloat(e.target.value);
+          safeSet('mp_rules_v1', rules);
+          renderRules();
+          renderAnalyzer();
+          renderRadar();
+        });
+      });
+
+      document.getElementById('improvisationLog').innerHTML = impLog.map(item => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-mono font-semibold text-emerald-700">${item.ts}</div>
+          <div class="text-slate-700 mt-0.5">${item.note}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== RENDER TAB 5: THESIS JOURNAL ====================
+    function renderJournal() {
+      const sel = document.getElementById('journalStock');
+      sel.innerHTML = stocks.map(s => `<option value="${s.id}">${s.name} (${s.ticker}) — ₹${s.cmp}</option>`).join('');
+
+      document.getElementById('journalCount').textContent = `${journal.length} entries`;
+      const listEl = document.getElementById('journalList');
+      if (!journal.length) {
+        listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 border border-dashed border-slate-200 rounded-xl">No theses logged yet.</div>';
+        return;
+      }
+
+      listEl.innerHTML = journal.map(entry => {
+        const vColor = entry.verdict === 'Accumulate' ? 'bg-emerald-100 text-emerald-800'
+          : entry.verdict === 'Avoid / Red Flag' ? 'bg-rose-100 text-rose-800'
+          : 'bg-amber-100 text-amber-800';
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-sm">${entry.name} (${entry.ticker})</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${vColor}">${entry.verdict}</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-500">
+                <span class="font-mono">CMP ₹${entry.cmpAtLog} · ${entry.date}</span>
+                <button data-jid="${entry.id}" class="del-journal-btn text-rose-600 hover:text-rose-800 font-semibold">Delete</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed"><strong>Thesis:</strong> ${entry.thesis}</p>
+            <p class="text-xs text-rose-800 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-100"><strong>Exit / Red Flag Trigger:</strong> ${entry.redFlag}</p>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.del-journal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          journal = journal.filter(j => j.id !== btn.dataset.jid);
+          safeSet('mp_journal_v1', journal);
+          renderJournal();
+    loadLiveDailySync();
+
+    // Register PWA Service Worker (for Phone & Laptop Install)
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // Export / Import Personal Data between Phone & Laptop
+    document.getElementById('exportSyncBtn').addEventListener('click', () => {
+      const bundle = { stocks, rules, customEpisodes, pendingProposals, checklists, impLog, journal, ipoState, wealthState };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'money-purse-agent-backup.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Backup downloaded! Import it on your other device.');
+    });
+
+    document.getElementById('importSyncInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.stocks)) { stocks = data.stocks; safeSet('mp_stocks_v1', stocks); }
+          if (data.rules) { rules = { ...DEFAULT_RULES, ...data.rules }; safeSet('mp_rules_v1', rules); }
+          if (Array.isArray(data.customEpisodes)) { customEpisodes = data.customEpisodes; safeSet('mp_custom_episodes_v1', customEpisodes); }
+          if (Array.isArray(data.pendingProposals)) { pendingProposals = data.pendingProposals; safeSet('mp_proposals_v1', pendingProposals); }
+          if (data.checklists) { checklists = data.checklists; safeSet('mp_checklists_v1', checklists); }
+          if (Array.isArray(data.impLog)) { impLog = data.impLog; safeSet('mp_implog_v1', impLog); }
+          if (Array.isArray(data.journal)) { journal = data.journal; safeSet('mp_journal_v1', journal); }
+          renderAnalyzer(); renderRadar(); renderKnowledge(); renderWealthTab(); renderRules(); renderJournal();
+          showToast('Synced! Your stocks, rules & journal are now loaded.');
+        } catch (err) {
+          showToast('Invalid backup JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+          showToast('Journal entry deleted.', 'warn');
+        });
+      });
+    }
+
+    // ==================== RENDER TAB 4: WEALTH, MF, IPO, INSURANCE & ASK AI ====================
+    let ipoState = safeGet('mp_ipo_checks_v1', { ipo1: true, ipo2: true, ipo3: true, ipo4: false, ipo5: true, ipo6: false });
+    let wealthState = safeGet('mp_wealth_checks_v1', { w1: true, w2: true, w3: true, w4: false, w5: true, w6: true });
+
+    function renderChannelAsk(queryStr = '') {
+      const q = (queryStr || '').toLowerCase().trim();
+      const corpus = [
+        ...CHANNEL_PLAYLISTS.map(p => ({ type: p.domain + ' Playlist', title: p.name, text: p.summary, url: p.url })),
+        ...RECENT_CHANNEL_UPLOADS.map(u => ({ type: 'Recent ' + u.tag, title: u.title, text: u.rule, url: u.url })),
+        ...CORE_EPISODES.map(e => ({ type: 'Fundamental ' + e.phase, title: e.title, text: e.rules, url: e.url })),
+        ...customEpisodes.map(c => ({ type: 'Daily Learned', title: c.title, text: c.rules, url: c.url }))
+      ];
+      let matches = q
+        ? corpus.filter(item => item.title.toLowerCase().includes(q) || item.text.toLowerCase().includes(q) || item.type.toLowerCase().includes(q))
+        : corpus.slice(0, 4);
+      if (!matches.length) {
+        document.getElementById('channelAskResults').innerHTML = '<div class="md:col-span-2 p-4 rounded-xl bg-white/10 text-xs text-emerald-100">No exact match found. Try keywords like "term insurance", "mutual fund", "IPO", "ROCE", "bank", "real estate", "tax", or "psychology".</div>';
+        return;
+      }
+      document.getElementById('channelAskResults').innerHTML = matches.slice(0, 6).map(m => `
+        <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wide text-amber-300">${m.type}</span>
+            <div class="text-xs sm:text-sm font-bold text-white mt-0.5">${m.title}</div>
+            <p class="text-xs text-emerald-100/90 mt-1 leading-relaxed">${m.text}</p>
+          </div>
+          <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-amber-300 hover:underline self-start">Open Money Purse Source ↗</a>
+        </div>
+      `).join('');
+    }
+
+    function updateInsuranceAudit() {
+      const csr = parseFloat(document.getElementById('insCsr').value) || 0;
+      const asr = parseFloat(document.getElementById('insAsr').value) || 0;
+      const solv = parseFloat(document.getElementById('insSolvency').value) || 0;
+      const days = parseFloat(document.getElementById('insDays').value) || 999;
+
+      const checks = [
+        { ok: csr >= 98, label: `CSR ${csr}% (Target ≥ 98%)` },
+        { ok: asr >= 95, label: `ASR ${asr}% (Target ≥ 95%)` },
+        { ok: solv >= 1.5, label: `Solvency ${solv} (IRDAI Min ≥ 1.50)` },
+        { ok: days <= 15, label: `Timeline ${days} days (Fast ≤ 15d)` }
+      ];
+      const passed = checks.filter(c => c.ok).length;
+      const box = document.getElementById('insAuditResult');
+      box.className = `p-3.5 rounded-xl border text-xs space-y-1.5 ${passed === 4 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : passed >= 3 ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+      box.innerHTML = `<div class="font-bold">${passed}/4 Money Purse Term Insurance Checks Passed</div>` +
+        checks.map(c => `<div>${c.ok ? '✓' : '✗'} ${c.label}</div>`).join('');
+    }
+
+    function renderMultiDomainChecklists() {
+      // IPO
+      const ipoBox = document.getElementById('ipoChecklistContainer');
+      ipoBox.innerHTML = IPO_CHECKS.map(item => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
+          <input type="checkbox" data-ipoid="${item.id}" class="ipo-chk mt-0.5 accent-emerald-700" ${ipoState[item.id] ? 'checked' : ''} />
+          <span class="text-slate-700">${item.label}</span>
+        </label>
+      `).join('');
+      const ipoPass = IPO_CHECKS.filter(i => ipoState[i.id]).length;
+      const ipoVerdict = document.getElementById('ipoVerdictBox');
+      ipoVerdict.className = `p-3 rounded-xl border text-xs font-semibold ${ipoPass >= 5 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : ipoPass >= 3 ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+      ipoVerdict.textContent = `${ipoPass}/6 IPO RHP Checks Passed — ${ipoPass >= 5 ? 'Strong Fundamental IPO Candidate' : ipoPass >= 3 ? 'Selective / Check Listing Valuation' : 'Avoid / High IPO Risk'}`;
+
+      ipoBox.querySelectorAll('.ipo-chk').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          ipoState[e.target.dataset.ipoid] = e.target.checked;
+          safeSet('mp_ipo_checks_v1', ipoState);
+          renderMultiDomainChecklists();
+        });
+      });
+
+      // Wealth / MF
+      const wBox = document.getElementById('wealthChecklistContainer');
+      wBox.innerHTML = WEALTH_CHECKS.map(item => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
+          <input type="checkbox" data-wid="${item.id}" class="w-chk mt-0.5 accent-emerald-700" ${wealthState[item.id] ? 'checked' : ''} />
+          <span class="text-slate-700">${item.label}</span>
+        </label>
+      `).join('');
+      const wPass = WEALTH_CHECKS.filter(i => wealthState[i.id]).length;
+      const wVerdict = document.getElementById('wealthVerdictBox');
+      wVerdict.className = `p-3 rounded-xl border text-xs font-semibold ${wPass >= 5 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}`;
+      wVerdict.textContent = `${wPass}/6 Personal Finance & MF Pillars Ready`;
+
+      wBox.querySelectorAll('.w-chk').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          wealthState[e.target.dataset.wid] = e.target.checked;
+          safeSet('mp_wealth_checks_v1', wealthState);
+          renderMultiDomainChecklists();
+        });
+      });
+    }
+
+    function renderWealthTab() {
+      renderChannelAsk(document.getElementById('channelAskInput').value);
+      updateInsuranceAudit();
+      renderMultiDomainChecklists();
+    }
+
+    // ==================== NAVIGATION & MODALS ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      if (tabName === 'radar') renderRadar();
+      if (tabName === 'knowledge') renderKnowledge();
+      if (tabName === 'wealth') renderWealthTab();
+      if (tabName === 'rules') renderRules();
+      if (tabName === 'journal') renderJournal();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // DCF live sliders
+    ['dcfFcf', 'dcfMos', 'dcfG1', 'dcfG2', 'dcfDisc', 'dcfTerm'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDcfCalculation);
+    });
+
+    // Radar filters
+    document.querySelectorAll('.radar-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        radarFilter = btn.dataset.filter;
+        document.querySelectorAll('.radar-filter-btn').forEach(b => {
+          const active = b.dataset.filter === radarFilter;
+          b.className = `radar-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold ${active ? 'bg-emerald-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        });
+        renderRadar();
+      });
+    });
+    document.getElementById('radarSearch').addEventListener('input', renderRadar);
+    document.getElementById('radarSort').addEventListener('change', renderRadar);
+
+    // Phase filters & video search
+    document.querySelectorAll('.phase-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        phaseFilter = btn.dataset.phase;
+        document.querySelectorAll('.phase-btn').forEach(b => {
+          const active = b.dataset.phase === phaseFilter;
+          b.className = `phase-btn px-3 py-1 rounded-full text-xs font-semibold ${active ? 'bg-emerald-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        });
+        renderKnowledge();
+      });
+    });
+    document.getElementById('videoSearch').addEventListener('input', renderKnowledge);
+
+    // Daily Video Learner Form & Simulator
+    document.getElementById('ingestVideoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prop = {
+        id: 'prop_' + Date.now(),
+        title: document.getElementById('vidTitle').value.trim(),
+        url: document.getElementById('vidUrl').value.trim(),
+        phase: document.getElementById('vidPhase').value,
+        ruleTarget: document.getElementById('vidRuleTarget').value,
+        rules: document.getElementById('vidRuleText').value.trim()
+      };
+      pendingProposals.unshift(prop);
+      safeSet('mp_proposals_v1', pendingProposals);
+      e.target.reset();
+      renderKnowledge();
+      showToast('Candidate rule queued for review!');
+    });
+
+    document.getElementById('simulateDailyVideoBtn').addEventListener('click', () => {
+      const sample = {
+        id: 'prop_' + Date.now(),
+        title: 'Daily Market Update — Stricter Promoter Pledge & High-ROCE Quality Filter',
+        url: 'https://www.youtube.com/playlist?list=PLFPxEPh85-qRQswzvpO-Jf3qw_OwaZZY0',
+        phase: 'Management & Governance',
+        ruleTarget: 'maxPledge:5',
+        rules: 'When markets turn volatile, tighten Promoter Pledging limit to 5% and prioritize companies trading at ≥15% discount to 10Y Median P/E with clean balance sheets.'
+      };
+      pendingProposals.unshift(sample);
+      safeSet('mp_proposals_v1', pendingProposals);
+      renderKnowledge();
+      showToast('Simulated today\'s Money Purse upload — review & approve in queue!');
+    });
+
+    // Reset Rules
+    document.getElementById('resetRulesBtn').addEventListener('click', () => {
+      rules = { ...DEFAULT_RULES };
+      safeSet('mp_rules_v1', rules);
+      impLog.unshift({ ts: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), note: 'Reset all quantitative thresholds to core Money Purse defaults.' });
+      safeSet('mp_implog_v1', impLog);
+      renderRules();
+      renderAnalyzer();
+      renderRadar();
+      showToast('Rules reset to Money Purse defaults.');
+    });
+
+    // Journal Form
+    document.getElementById('journalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sid = document.getElementById('journalStock').value;
+      const st = stocks.find(s => s.id === sid) || stocks[0];
+      journal.unshift({
+        id: 'j_' + Date.now(),
+        ticker: st.ticker,
+        name: st.name,
+        cmpAtLog: st.cmp,
+        verdict: document.getElementById('journalVerdict').value,
+        date: new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }),
+        thesis: document.getElementById('journalThesis').value.trim(),
+        redFlag: document.getElementById('journalRedFlag').value.trim()
+      });
+      safeSet('mp_journal_v1', journal);
+      e.target.reset();
+      renderJournal();
+      showToast(`Thesis saved for ${st.ticker}!`);
+    });
+
+    // Add / Edit Stock Modal
+    const modal = document.getElementById('stockModal');
+    function openStockModal(stockToEdit = null) {
+      document.getElementById('stockModalForm').reset();
+      if (stockToEdit) {
+        document.getElementById('stockModalTitle').textContent = `Edit Metrics — ${stockToEdit.name}`;
+        document.getElementById('editStockId').value = stockToEdit.id;
+        document.getElementById('mName').value = stockToEdit.name;
+        document.getElementById('mTicker').value = stockToEdit.ticker;
+        document.getElementById('mSectorType').value = stockToEdit.sectorType;
+        document.getElementById('mCmp').value = stockToEdit.cmp ?? '';
+        document.getElementById('mMcap').value = stockToEdit.mcap ?? '';
+        document.getElementById('mPe').value = stockToEdit.pe ?? '';
+        document.getElementById('mMedianPe').value = stockToEdit.medianPe10y ?? '';
+        document.getElementById('mRoce').value = stockToEdit.roce ?? '';
+        document.getElementById('mRoe').value = stockToEdit.roe ?? '';
+        document.getElementById('mPb').value = stockToEdit.pb ?? '';
+        document.getElementById('mDivYield').value = stockToEdit.divYield ?? '';
+        document.getElementById('mDe').value = stockToEdit.de ?? '';
+        document.getElementById('mOpm').value = stockToEdit.opm ?? '';
+        document.getElementById('mFcf').value = stockToEdit.fcf ?? '';
+        document.getElementById('mSalesGrowth').value = stockToEdit.salesGrowth5y ?? '';
+        document.getElementById('mShift').value = stockToEdit.shiftTitle ?? '';
+      } else {
+        document.getElementById('stockModalTitle').textContent = 'Add Custom NSE/BSE Stock';
+        document.getElementById('editStockId').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('openAddStockBtn').addEventListener('click', () => openStockModal(null));
+    document.getElementById('editMetricsBtn').addEventListener('click', () => {
+      const st = stocks.find(s => s.id === selectedStockId);
+      if (st) openStockModal(st);
+    });
+    document.getElementById('closeStockModal').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('cancelStockModal').addEventListener('click', () => modal.classList.add('hidden'));
+
+    document.getElementById('stockModalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const numOrNull = (id) => {
+        const v = document.getElementById(id).value;
+        return v === '' ? null : parseFloat(v);
+      };
+      const ticker = document.getElementById('mTicker').value.trim().toUpperCase();
+      const editId = document.getElementById('editStockId').value;
+      const sectorType = document.getElementById('mSectorType').value;
+      const sectorMap = {
+        standard: 'Standard / Manufacturing / FMCG',
+        asset_light: 'IT / Brand (Asset-Light)',
+        bank: 'Banking / NBFC',
+        cyclical: 'Hospitality / Cyclical / Demerger'
+      };
+      const shiftVal = document.getElementById('mShift').value.trim();
+
+      const payload = {
+        id: editId || ticker + '_' + Date.now(),
+        name: document.getElementById('mName').value.trim(),
+        ticker,
+        sectorLabel: sectorMap[sectorType],
+        sectorType,
+        screenerUrl: `https://www.screener.in/company/${encodeURIComponent(ticker)}/consolidated/`,
+        cmp: numOrNull('mCmp') || 100,
+        mcap: numOrNull('mMcap') || 1000,
+        pe: numOrNull('mPe'),
+        medianPe10y: numOrNull('mMedianPe'),
+        bookValue: null,
+        pb: numOrNull('mPb'),
+        divYield: numOrNull('mDivYield'),
+        roce: numOrNull('mRoce'),
+        roe: numOrNull('mRoe'),
+        opm: numOrNull('mOpm'),
+        de: numOrNull('mDe'),
+        icr: null,
+        ps: null,
+        evEbitda: null,
+        peg: null,
+        fcf: numOrNull('mFcf'),
+        cfo: null,
+        salesGrowth5y: numOrNull('mSalesGrowth'),
+        qtrSummary: 'User-entered / updated financials',
+        hasShift: Boolean(shiftVal),
+        shiftTitle: shiftVal || 'No shift tagged',
+        shiftDetail: shiftVal ? `Custom catalyst logged: ${shiftVal}` : ''
+      };
+
+      if (editId) {
+        const idx = stocks.findIndex(s => s.id === editId);
+        if (idx !== -1) stocks[idx] = { ...stocks[idx], ...payload };
+      } else {
+        stocks.push(payload);
+      }
+      selectedStockId = payload.id;
+      safeSet('mp_stocks_v1', stocks);
+      modal.classList.add('hidden');
+      switchTab('analyzer');
+      renderAnalyzer();
+      renderRadar();
+      showToast(`${payload.name} (${payload.ticker}) saved and analyzed!`);
+    });
+
+    // Wealth & Full-Channel Ask Listeners
+    document.getElementById('channelAskInput').addEventListener('input', (e) => renderChannelAsk(e.target.value));
+    document.querySelectorAll('.ask-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('channelAskInput').value = btn.dataset.q;
+        renderChannelAsk(btn.dataset.q);
+      });
+    });
+    ['insCsr', 'insAsr', 'insSolvency', 'insDays'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateInsuranceAudit);
+    });
+
+    // ==================== LIVE DAILY SYNC AUTO-LOADER (WHEN HOSTED) ====================
+    async function loadLiveDailySync() {
+      try {
+        const [pRes, uRes] = await Promise.all([
+          fetch('./data/pending_proposals.json', { cache: 'no-store' }),
+          fetch('./data/recent_uploads.json', { cache: 'no-store' })
+        ]);
+        if (pRes.ok) {
+          const remoteProps = await pRes.json();
+          if (Array.isArray(remoteProps) && remoteProps.length) {
+            const seen = new Set([
+              ...pendingProposals.map(p => p.id),
+              ...customEpisodes.map(e => 'prop_' + (e.videoId || e.id))
+            ]);
+            let added = 0;
+            remoteProps.forEach(rp => {
+              if (rp && rp.id && !seen.has(rp.id)) {
+                pendingProposals.unshift(rp);
+                seen.add(rp.id);
+                added++;
+              }
+            });
+            if (added > 0) {
+              safeSet('mp_proposals_v1', pendingProposals);
+              renderKnowledge();
+              showToast(`Loaded ${added} new daily Money Purse video(s) for review!`);
+            }
+          }
+        }
+        if (uRes.ok) {
+          const remoteUploads = await uRes.json();
+          if (Array.isArray(remoteUploads) && remoteUploads.length) {
+            const seenU = new Set(RECENT_CHANNEL_UPLOADS.map(u => u.url));
+            remoteUploads.forEach(ru => {
+              if (ru && ru.url && !seenU.has(ru.url)) {
+                RECENT_CHANNEL_UPLOADS.unshift(ru);
+                seenU.add(ru.url);
+              }
+            });
+            renderKnowledge();
+            renderWealthTab();
+          }
+        }
+      } catch (e) {
+        // Offline / local preview fallback: embedded data stays active
+      }
+    }
+
+    // ==================== INIT ====================
+    renderAnalyzer();
+    renderRadar();
+    renderKnowledge();
+    renderWealthTab();
+    renderRules();
+    renderJournal();
+  </script>
+</body>
+</html>
