@@ -98,7 +98,7 @@ def extract_with_gemini(client: genai.Client, title: str, description: str, tran
         f"TRANSCRIPT EXCERPT:\n{transcript or '(Transcript not available yet; summarize strictly from title and description.)'}"
     )
     resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.5-flash-lite",
         contents=user_payload,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
