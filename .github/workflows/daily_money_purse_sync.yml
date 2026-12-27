@@ -1,0 +1,37 @@
+name: Daily Money Purse Auto-Sync
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run Money Purse RSS -> Gemini Sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python sync_money_purse.py --limit 5
+      - name: Commit & push updated agent data
+        run: |
+          git config user.name "Money Purse Agent Bot"
+          git config user.email "actions@github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No new Money Purse videos today."
+          else
+            git commit -m "chore: daily Money Purse video sync ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
