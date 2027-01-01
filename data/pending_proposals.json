@@ -1,5 +1,33 @@
 [
   {
+    "id": "prop_sobSZKMs7vc",
+    "videoId": "sobSZKMs7vc",
+    "publishedAt": "2027-01-01T13:40:38+00:00",
+    "title": "Next week market లో big fall తప్పదా? కొత్త సంవత్సరంలో gold ఇంత లాభాలు ఇవ్వనుంది! 60% discount stock",
+    "url": "https://www.youtube.com/watch?v=sobSZKMs7vc",
+    "phase": "Daily Money Show & Macro",
+    "ruleTarget": "none",
+    "rules": "Analyze market trends and economic indicators closely before making investment decisions in volatile periods. Track commodity movements like gold and monitor insider promoter buying activity for potential stock opportunities.",
+    "stockMentions": [
+      {
+        "ticker": "SWIGGY",
+        "shift_signal": "Discussed as part of the market and company updates in the daily session."
+      },
+      {
+        "ticker": "JUBILANTFOOD",
+        "shift_signal": "Covered during the stock and sector updates."
+      },
+      {
+        "ticker": "LTTS",
+        "shift_signal": "Mentioned during the company and market review segment."
+      },
+      {
+        "ticker": "TITAGARH",
+        "shift_signal": "Included in the railway and industrial stock discussion."
+      }
+    ]
+  },
+  {
     "id": "prop_dB9AtdnOtWc",
     "videoId": "dB9AtdnOtWc",
     "publishedAt": "2026-12-23T06:28:49+00:00",
