@@ -1,5 +1,47 @@
 [
   {
+    "id": "prop_5v4A6I2DWJc",
+    "videoId": "5v4A6I2DWJc",
+    "publishedAt": "2026-12-22T12:02:48+00:00",
+    "title": "🚨 Big Alert for Apple Users! The Government Issues a High-Severity Security Warning!",
+    "url": "https://www.youtube.com/shorts/5v4A6I2DWJc",
+    "phase": "Investor Psychology & Scams",
+    "ruleTarget": "none",
+    "rules": "Promptly install the latest available Apple security updates and enable automatic updates to protect against high-severity vulnerabilities. Avoid suspicious links, unknown attachments, and downloading software from untrusted sources to safeguard personal information.",
+    "stockMentions": []
+  },
+  {
+    "id": "prop_uBWcpiLjxK4",
+    "videoId": "uBWcpiLjxK4",
+    "publishedAt": "2026-12-22T13:55:04+00:00",
+    "title": "₹98 SAGAR DEFENCE IPO తక్కువ TIME లో ఎక్కువ RETURNS",
+    "url": "https://www.youtube.com/watch?v=uBWcpiLjxK4",
+    "phase": "IPO & Know Your Company",
+    "ruleTarget": "none",
+    "rules": "Analyze the business model, promoter background, and financial health thoroughly before applying for SME or mainboard IPOs like Sagar Defence. Understand the risks and growth potential associated with defense sector IPOs offering short-term return expectations.",
+    "stockMentions": [
+      {
+        "ticker": "SAGAR DEFENCE",
+        "shift_signal": "Discussed regarding its IPO offering potential short-term returns at a price of ₹98."
+      },
+      {
+        "ticker": "LAURUSLABS",
+        "shift_signal": "Featured as the stock of the day in the market analysis segment."
+      }
+    ]
+  },
+  {
+    "id": "prop_mEHH0Mkjpj0",
+    "videoId": "mEHH0Mkjpj0",
+    "publishedAt": "2027-01-02T06:16:20+00:00",
+    "title": "⚠️ Mother of all Bombs వేసిన US, Monday Market & Gold లో big crash?",
+    "url": "https://www.youtube.com/shorts/mEHH0Mkjpj0",
+    "phase": "Daily Money Show & Macro",
+    "ruleTarget": "none",
+    "rules": "Geopolitical conflicts in the Middle East can spike crude oil prices, increasing import bills and inflation for nations like India. Higher inflation often forces central banks to maintain elevated interest rates, which introduces volatility into equity and gold markets.",
+    "stockMentions": []
+  },
+  {
     "id": "prop_sobSZKMs7vc",
     "videoId": "sobSZKMs7vc",
     "publishedAt": "2027-01-01T13:40:38+00:00",
